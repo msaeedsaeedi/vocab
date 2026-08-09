@@ -1,0 +1,2 @@
+export function StructuredData({ data }: { data: Record<string, unknown> }) { return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />; }
+export function Breadcrumbs({ label, path }: { label: string; path: string }) { return <StructuredData data={{'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Vocab',item:'https://vocab.example/'},{'@type':'ListItem',position:2,name:label,item:`https://vocab.example/${path}`}]}} />; }
