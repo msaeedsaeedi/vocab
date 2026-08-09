@@ -7,14 +7,12 @@ import (
 	"fmt"
 	"html"
 	"html/template"
-	"image"
-	_ "image/jpeg"
 	"log"
 	"regexp"
 	"strings"
 	"sync"
 
-	"github.com/macawls/ogre"
+	"github.com/macawls/ogre/v3"
 )
 
 //go:embed assets/fonts/*.ttf
@@ -31,6 +29,7 @@ type wordData struct {
 const (
 	defaultWidth  = 1920
 	defaultHeight = 1080
+	jpegQuality   = 95
 )
 
 type tmplData struct {
@@ -63,23 +62,34 @@ var (
 	renderer *ogre.Renderer
 )
 
+// fontDef identifies one of the embedded static fonts. Every face carries its
+// real weight and style so ogre's font Manager.Resolve picks the right one.
+type fontDef struct {
+	file   string
+	name   string
+	weight int
+	style  string
+}
+
+// TODO(wallpaper): consolidate the five static TTFs into variable fonts and
+// drive weight/style with font-variation-settings (ogre v3.1+ honors it).
+// A single variable font per family would replace this per-style file split
+// (Inter / Inter-Italic / Inter-MediumItalic / Inter-Bold) and shrink the
+// binary by several hundred KB.
+var requiredFonts = []fontDef{
+	{"Fraunces.ttf", "Fraunces", 400, "normal"},
+	{"Inter-Regular.ttf", "Inter", 400, "normal"},
+	{"Inter-Bold.ttf", "Inter", 700, "normal"},
+	{"Inter-Italic.ttf", "Inter-Italic", 400, "italic"},
+	{"Inter-MediumItalic.ttf", "Inter-MediumItalic", 500, "italic"},
+}
+
 // ensureRenderer lazily loads the embedded fonts and constructs the renderer.
 func ensureRenderer() error {
 	initOnce.Do(func() {
 		renderer = ogre.NewRenderer()
-		type fontDef struct {
-			file string
-			name string
-		}
-		required := []fontDef{
-			{"Fraunces.ttf", "Fraunces"},
-			{"Inter-Regular.ttf", "Inter"},
-			{"Inter-Bold.ttf", "Inter"},
-			{"Inter-Italic.ttf", "Inter-Italic"},
-			{"Inter-MediumItalic.ttf", "Inter-MediumItalic"},
-		}
 		missing := make([]string, 0)
-		for _, f := range required {
+		for _, f := range requiredFonts {
 			if _, err := embedded.ReadFile("assets/fonts/" + f.file); err != nil {
 				missing = append(missing, f.file)
 			}
@@ -89,14 +99,14 @@ func ensureRenderer() error {
 			log.Print(initErr)
 			return
 		}
-		for _, f := range required {
+		for _, f := range requiredFonts {
 			data, err := embedded.ReadFile("assets/fonts/" + f.file)
 			if err != nil {
 				initErr = fmt.Errorf("missing required font %s: %w", f.file, err)
 				log.Print(initErr)
 				return
 			}
-			if err := renderer.LoadFont(ogre.FontSource{Name: f.name, Weight: 400, Style: "normal", Data: data}); err != nil {
+			if err := renderer.LoadFont(ogre.FontSource{Name: f.name, Weight: f.weight, Style: f.style, Data: data}); err != nil {
 				initErr = fmt.Errorf("load font %s: %w", f.name, err)
 				log.Print(initErr)
 				return
@@ -106,9 +116,29 @@ func ensureRenderer() error {
 	return initErr
 }
 
+var (
+	bgOnce sync.Once
+	bgURI  template.URL
+	bgErr  error
+)
+
+// backgroundURI returns the data-URI for the embedded background image,
+// encoding the (large) PNG to base64 only once per process.
+func backgroundURI() (template.URL, error) {
+	bgOnce.Do(func() {
+		bgData, err := embedded.ReadFile("assets/bg-image.png")
+		if err != nil {
+			bgErr = fmt.Errorf("read bg image: %w", err)
+			return
+		}
+		bgURI = template.URL("data:image/png;base64," + base64.StdEncoding.EncodeToString(bgData))
+	})
+	return bgURI, bgErr
+}
+
 // render lays out w over the embedded background and returns the resulting
-// image. width and height are expected to be positive.
-func render(w wordData, width, height int) (image.Image, error) {
+// image encoded as JPEG. width and height are expected to be positive.
+func render(w wordData, width, height int) ([]byte, error) {
 	if width <= 0 {
 		width = defaultWidth
 	}
@@ -119,11 +149,10 @@ func render(w wordData, width, height int) (image.Image, error) {
 		return nil, err
 	}
 
-	bgData, err := embedded.ReadFile("assets/bg-image.png")
+	bgURI, err := backgroundURI()
 	if err != nil {
-		return nil, fmt.Errorf("read bg image: %w", err)
+		return nil, err
 	}
-	bgURI := template.URL("data:image/png;base64," + base64.StdEncoding.EncodeToString(bgData))
 
 	data := tmplData{
 		Width:      width,
@@ -140,20 +169,18 @@ func render(w wordData, width, height int) (image.Image, error) {
 		return nil, fmt.Errorf("execute template: %w", err)
 	}
 
+	// Render JPEG straight from the layout tree; ogre's 4:4:4 encoder skips
+	// the PNG round-trip (encode -> decode -> re-encode) entirely.
 	result, err := renderer.Render(buf.String(), ogre.Options{
-		Width:  width,
-		Height: height,
-		Format: ogre.FormatPNG,
+		Width:   width,
+		Height:  height,
+		Format:  ogre.FormatJPEG,
+		Quality: jpegQuality,
 	})
 	if err != nil {
 		return nil, fmt.Errorf("ogre render: %w", err)
 	}
-
-	img, _, err := image.Decode(bytes.NewReader(result.Data))
-	if err != nil {
-		return nil, fmt.Errorf("decode ogre output: %w", err)
-	}
-	return img, nil
+	return result.Data, nil
 }
 
 func highlightExample(example, word string) template.HTML {

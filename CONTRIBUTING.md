@@ -81,7 +81,7 @@ go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest
 
 - Keep `go.mod` tidy — run `go mod tidy` whenever imports change, and `go mod download` after touching `go.mod`.
 - Bump with `go get -u ./...` (or `go get <module>@latest` for a specific one).
-- `github.com/macawls/ogre` is deliberately pinned at `v1.5.1`: upstream's `v2`/`v3` tags lack the `/vN` module path and are unusable as Go modules until [they fix it](https://github.com/Macawls/ogre/issues/15). Don't bump it past `v1.5.1` until that's resolved.
+- `github.com/macawls/ogre` is pinned at `v3.2.1` (imported as `github.com/macawls/ogre/v3`). Only `internal/wallpaper` uses it; the wallpaper renderer emits JPEG directly via `ogre.Options.FormatJPEG`, so avoid round-tripping through PNG unless the design changes.
 
 ## Day-to-day commands
 

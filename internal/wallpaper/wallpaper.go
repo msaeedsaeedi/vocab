@@ -2,8 +2,6 @@ package wallpaper
 
 import (
 	"fmt"
-	"image"
-	"image/jpeg"
 	"log"
 	"os"
 	"path/filepath"
@@ -28,7 +26,7 @@ type Option struct {
 // Render draws the word wallpaper, writes it to the data dir, and sets it as
 // the desktop background.
 func Render(w Word, opt Option) error {
-	img, err := renderImage(w, opt)
+	data, err := renderWord(w, opt)
 	if err != nil {
 		return err
 	}
@@ -40,7 +38,7 @@ func Render(w Word, opt Option) error {
 	if err := os.MkdirAll(filepath.Dir(out), 0755); err != nil {
 		return fmt.Errorf("wallpaper: mkdir: %w", err)
 	}
-	if err := writeJPEG(out, img); err != nil {
+	if err := writeJPEG(out, data); err != nil {
 		return fmt.Errorf("wallpaper: %w", err)
 	}
 
@@ -61,18 +59,18 @@ func Render(w Word, opt Option) error {
 
 // RenderPreview draws the word wallpaper to path without setting it.
 func RenderPreview(w Word, path string, opt Option) error {
-	img, err := renderImage(w, opt)
+	data, err := renderWord(w, opt)
 	if err != nil {
 		return err
 	}
-	if err := writeJPEG(path, img); err != nil {
+	if err := writeJPEG(path, data); err != nil {
 		return fmt.Errorf("preview: %w", err)
 	}
 	log.Printf("preview: written %s", path)
 	return nil
 }
 
-func renderImage(w Word, opt Option) (image.Image, error) {
+func renderWord(w Word, opt Option) ([]byte, error) {
 	return render(wordData{
 		text:       w.Text,
 		definition: w.Definition,
@@ -81,17 +79,9 @@ func renderImage(w Word, opt Option) (image.Image, error) {
 	}, opt.Width, opt.Height)
 }
 
-func writeJPEG(path string, img image.Image) error {
-	f, err := os.Create(path)
-	if err != nil {
-		return fmt.Errorf("create: %w", err)
-	}
-	if err := jpeg.Encode(f, img, &jpeg.Options{Quality: 95}); err != nil {
-		f.Close()
-		return fmt.Errorf("encode: %w", err)
-	}
-	if err := f.Close(); err != nil {
-		return fmt.Errorf("close: %w", err)
+func writeJPEG(path string, data []byte) error {
+	if err := os.WriteFile(path, data, 0644); err != nil {
+		return fmt.Errorf("write: %w", err)
 	}
 	return nil
 }

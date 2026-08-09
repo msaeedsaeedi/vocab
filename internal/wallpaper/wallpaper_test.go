@@ -1,7 +1,7 @@
 package wallpaper
 
 import (
-	"image"
+	"bytes"
 	"image/jpeg"
 	"os"
 	"path/filepath"
@@ -15,13 +15,22 @@ var testWord = Word{
 	Pos:        "adj.",
 }
 
-func TestRenderImage(t *testing.T) {
-	img, err := renderImage(testWord, Option{Width: 320, Height: 180})
+func TestRender(t *testing.T) {
+	data, err := render(wordData{
+		text:       testWord.Text,
+		definition: testWord.Definition,
+		example:    testWord.Example,
+		pos:        testWord.Pos,
+	}, 320, 180)
 	if err != nil {
-		t.Fatalf("renderImage: %v", err)
+		t.Fatalf("render: %v", err)
 	}
-	if img == nil {
-		t.Fatal("renderImage returned nil image")
+	if len(data) == 0 {
+		t.Fatal("render returned empty output")
+	}
+	img, err := jpeg.Decode(bytes.NewReader(data))
+	if err != nil {
+		t.Fatalf("decode render output: %v", err)
 	}
 	b := img.Bounds()
 	if b.Dx() != 320 || b.Dy() != 180 {
@@ -31,30 +40,22 @@ func TestRenderImage(t *testing.T) {
 
 func TestWriteJPEG(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "out.jpg")
-	img := image.NewRGBA(image.Rect(0, 0, 64, 48))
+	data := []byte{0xff, 0xd8, 0xff, 0xe0, 0x01}
 
-	if err := writeJPEG(path, img); err != nil {
+	if err := writeJPEG(path, data); err != nil {
 		t.Fatalf("writeJPEG: %v", err)
 	}
-	f, err := os.Open(path)
+	got, err := os.ReadFile(path)
 	if err != nil {
-		t.Fatalf("open written jpeg: %v", err)
+		t.Fatalf("read written jpeg: %v", err)
 	}
-	defer f.Close()
-	decoded, err := jpeg.Decode(f)
-	if err != nil {
-		t.Fatalf("decode written jpeg: %v", err)
-	}
-	if got := decoded.Bounds().Dx(); got != 64 {
-		t.Fatalf("decoded width = %d, want 64", got)
-	}
-	if got := decoded.Bounds().Dy(); got != 48 {
-		t.Fatalf("decoded height = %d, want 48", got)
+	if !bytes.Equal(got, data) {
+		t.Fatalf("written bytes = %v, want %v", got, data)
 	}
 }
 
 func TestWriteJPEGError(t *testing.T) {
-	if err := writeJPEG("/nonexistent/deep/out.jpg", image.NewRGBA(image.Rect(0, 0, 8, 8))); err == nil {
+	if err := writeJPEG("/nonexistent/deep/out.jpg", []byte{0xff}); err == nil {
 		t.Fatal("writeJPEG to invalid path should error")
 	}
 }
