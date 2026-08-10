@@ -27,8 +27,8 @@
   margin: 0;
   color: var(--accent);
   font-size: var(--text-label);
-  font-weight: 650;
-  letter-spacing: 0.09em;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
@@ -36,7 +36,7 @@
   max-width: 14ch;
   margin: 0;
   font-size: var(--text-h1);
-  font-weight: 570;
+  font-weight: 560;
   letter-spacing: -0.05em;
   line-height: 1.02;
 }
@@ -82,9 +82,9 @@
   max-width: 20ch;
   margin: 0;
   font-size: var(--text-h2);
-  font-weight: 580;
+  font-weight: 570;
   letter-spacing: -0.04em;
-  line-height: 1.08;
+  line-height: 1.1;
 }
 
 .secondary-prose { max-width: var(--reading-width); }
@@ -101,7 +101,7 @@
 .editorial-section--dark .secondary-close p { color: var(--text-muted-on-dark); }
 
 .secondary-links { display: flex; flex-wrap: wrap; gap: var(--space-5) var(--space-7); margin-top: var(--space-7); }
-.secondary-links a { color: var(--text-primary); font-size: var(--text-small); font-weight: 620; text-decoration: none; }
+.secondary-links a { color: var(--text-primary); font-size: var(--text-small); font-weight: 580; text-decoration: none; }
 .editorial-section--dark .secondary-links a { color: var(--text-on-dark); }
 .secondary-pill-list { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); margin: var(--space-5) 0 0; padding: 0; list-style: none; }
 .secondary-pill-list li { color: var(--text-secondary); font-size: var(--text-small); }
@@ -109,7 +109,7 @@
 
 .essay-list { max-width: var(--reading-wide); margin: 0 0 0 calc(var(--grid-label) + var(--grid-gutter)); padding: 0; list-style: none; }
 .essay-list > li { display: grid; border-top: 1px solid var(--border); padding-block: var(--space-7); grid-template-columns: minmax(10rem, .65fr) minmax(0, 1fr); gap: var(--grid-gutter); }
-.essay-list h3 { margin: 0; font-size: 1.2rem; font-weight: 590; }
+.essay-list h3 { margin: 0; font-size: 1.2rem; font-weight: 570; }
 .essay-list p { margin: 0; color: var(--text-secondary); line-height: 1.7; }
 .editorial-section--dark .essay-list > li { border-color: var(--border-on-dark); }
 .editorial-section--dark .essay-list p { color: var(--text-muted-on-dark); }

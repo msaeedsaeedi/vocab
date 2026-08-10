@@ -71,12 +71,14 @@ const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${
     position: relative;
     z-index: 10;
     border-bottom: 1px solid var(--border);
-    background: color-mix(in srgb, var(--background) 94%, transparent);
+    background: color-mix(in srgb, var(--background) 88%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
   }
 
   .site-header__inner {
     display: grid;
-    min-height: var(--header-height);
+    min-height: 3.5rem;
     grid-template-columns: auto 1fr auto;
     align-items: center;
     gap: var(--space-7);
@@ -84,9 +86,10 @@ const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${
 
   .wordmark {
     color: var(--text-primary);
-    font-size: 0.87rem;
-    font-weight: 750;
-    letter-spacing: 0.16em;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
     text-decoration: none;
   }
 

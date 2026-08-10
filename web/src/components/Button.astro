@@ -25,16 +25,17 @@ const {
 <style>
   .button {
     display: inline-flex;
-    min-height: 2.75rem;
+    min-height: 2.5rem;
     align-items: center;
     justify-content: center;
     border: 1px solid transparent;
     border-radius: var(--radius-control);
-    padding: 0.7rem 1rem;
+    padding: 0.625rem 1.125rem;
     font-size: var(--text-small);
-    font-weight: 600;
+    font-weight: 580;
     line-height: 1;
     text-decoration: none;
+    transition: all 180ms ease;
   }
 
   .button--primary {
@@ -44,6 +45,7 @@ const {
 
   .button--primary:hover {
     background: var(--accent-hover);
+    transform: translateY(-1px);
   }
 
   .button--secondary {
@@ -54,12 +56,14 @@ const {
 
   .button--secondary:hover {
     border-color: var(--text-secondary);
+    background: var(--surface-subtle);
   }
 
   .button--text {
     min-height: auto;
     padding: 0;
     color: var(--text-primary);
+    font-weight: 560;
   }
 
   .button--text:hover {

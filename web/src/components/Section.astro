@@ -6,6 +6,7 @@ interface Props {
   tone?: "default" | "subtle" | "dark";
   class?: string;
   labelledby?: string;
+  fullViewport?: boolean;
 }
 
 const {
@@ -13,12 +14,13 @@ const {
   tone = "default",
   class: className,
   labelledby,
+  fullViewport = false,
 } = Astro.props as Props;
 ---
 
 <section
   id={id}
-  class:list={["section", `section--${tone}`, className]}
+  class:list={["section", `section--${tone}`, className, { "section--full": fullViewport }]}
   aria-labelledby={labelledby}
   data-analytics-section={id}
 >
@@ -30,6 +32,13 @@ const {
     padding-block: var(--space-section);
   }
 
+  .section--full {
+    min-height: var(--section-min-height);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
   .section--subtle {
     border-block: 1px solid var(--border);
     background: var(--surface-subtle);
@@ -38,5 +47,9 @@ const {
   .section--dark {
     color: var(--text-on-dark);
     background: var(--surface-dark);
+  }
+
+  .section--dark :global(.eyebrow) {
+    color: var(--accent-on-dark);
   }
 </style>
