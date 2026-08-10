@@ -1,0 +1,136 @@
+.root {
+  margin-top: var(--space-12);
+  border-top: 1px solid var(--border-on-dark);
+}
+
+.question {
+  display: grid;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid var(--border-on-dark);
+  padding: var(--space-8) 0;
+  grid-template-columns: 0.35fr 0.8fr 1.2fr;
+  gap: var(--space-6);
+  min-inline-size: 0;
+}
+
+.number {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+  color: var(--accent-on-dark);
+  font-size: var(--text-label);
+  font-weight: 650;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.legend {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  padding: 0;
+  color: var(--text-on-dark);
+  font-size: 1.2rem;
+  font-weight: 560;
+}
+
+.options {
+  display: grid;
+  grid-column: 3;
+  grid-row: 1;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+
+.option {
+  position: relative;
+  display: flex;
+  min-height: 3.5rem;
+  align-items: center;
+  border: 1px solid var(--border-on-dark);
+  border-radius: var(--radius-control);
+  padding: var(--space-3) var(--space-4);
+  color: var(--text-muted-on-dark);
+  cursor: pointer;
+  font-size: var(--text-small);
+}
+
+.option:hover {
+  border-color: var(--accent-on-dark);
+  color: var(--text-on-dark);
+}
+
+.option:has(input:checked) {
+  border-color: var(--accent-on-dark);
+  color: var(--text-on-dark);
+  background: color-mix(in srgb, var(--accent-on-dark) 9%, transparent);
+}
+
+.option:has(input:focus-visible) {
+  outline: 2px solid var(--accent-on-dark);
+  outline-offset: 3px;
+}
+
+.option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.revealed {
+  animation: reveal-question 420ms ease-out both;
+}
+
+.status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes reveal-question {
+  from {
+    opacity: 0;
+    transform: translateY(0.35rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 58rem) {
+  .question {
+    grid-template-columns: 0.25fr 0.75fr 1.3fr;
+  }
+}
+
+@media (max-width: 42rem) {
+  .question {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .options {
+    grid-column: 1;
+    grid-row: auto;
+    grid-template-columns: 1fr;
+  }
+
+  .legend,
+  .number {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .revealed {
+    animation: none;
+  }
+}

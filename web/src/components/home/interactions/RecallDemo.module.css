@@ -1,0 +1,131 @@
+.root {
+  display: contents;
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-surface);
+  padding: clamp(var(--space-6), 4vw, var(--space-9));
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.returning {
+  animation: return-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.word {
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-size: clamp(2.2rem, 5vw, 4rem);
+}
+
+.question {
+  margin: var(--space-2) 0 var(--space-6);
+  color: var(--text-secondary);
+}
+
+.answers {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.answer {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  padding: var(--space-4);
+  color: var(--text-primary);
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+
+.answer:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-subtle);
+}
+
+.answer[data-selected="true"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+}
+
+.answer[data-result="correct"][data-selected="true"] {
+  border-color: var(--success);
+}
+
+.feedback {
+  min-height: 1.6rem;
+  margin: var(--space-5) 0 0;
+  color: var(--text-secondary);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.feedback[data-result="correct"] {
+  color: var(--success);
+}
+
+.reveal {
+  display: grid;
+  grid-column: 1 / -1;
+  margin-top: var(--space-12);
+  border-top: 1px solid var(--border);
+  padding-top: var(--space-9);
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(var(--space-8), 8vw, 8rem);
+  animation: settle-in 500ms ease-out both;
+}
+
+.revealHeading {
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-size: clamp(1.9rem, 3.4vw, 3rem);
+  line-height: 1.2;
+}
+
+.revealBody p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.revealBody p + p {
+  margin-top: var(--space-4);
+}
+
+@keyframes return-in {
+  from {
+    opacity: 0.45;
+    transform: translateY(0.6rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes settle-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.35rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 58rem) {
+  .reveal {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .returning,
+  .reveal {
+    animation: none;
+  }
+}

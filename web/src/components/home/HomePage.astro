@@ -4,6 +4,10 @@ import Section from "../Section.astro";
 import StatusLabel from "../StatusLabel.astro";
 import VisualPlaceholder from "../VisualPlaceholder.astro";
 import { homeContent as content } from "../../data/home";
+import AudienceResearch from "./interactions/AudienceResearch";
+import ExposureMarker from "./interactions/ExposureMarker";
+import ParticipationChoice from "./interactions/ParticipationChoice";
+import RecallDemo from "./interactions/RecallDemo";
 ---
 
 <main id="main-content">
@@ -32,6 +36,7 @@ import { homeContent as content } from "../../data/home";
     </div>
     <div class="exposure-grid">
       <article class="word-study">
+        <ExposureMarker client:load />
         <p class="word">{content.exposure.word}</p>
         <p class="definition">{content.exposure.definition}</p>
         <p class="example">{content.exposure.example}</p>
@@ -89,22 +94,7 @@ import { homeContent as content } from "../../data/home";
         <p class="lead">{content.recall.lead}</p>
       </div>
 
-      <div class="recall-card" aria-label="Static preview of the recall interaction">
-        <p class="returning-word">meticulous</p>
-        <p class="recall-question">{content.recall.question}</p>
-        <div class="answer-list" role="group" aria-label="Recall answers">
-          {content.recall.answers.map((answer) => (
-            <button type="button" disabled>{answer}</button>
-          ))}
-        </div>
-      </div>
-    </div>
-
-    <div class="recall-reveal">
-      <p class="editorial">{content.recall.revealHeading}</p>
-      <div class="prose">
-        {content.recall.revealBody.map((paragraph) => <p>{paragraph}</p>)}
-      </div>
+      <RecallDemo client:load />
     </div>
   </Section>
 
@@ -177,37 +167,7 @@ import { homeContent as content } from "../../data/home";
       <p>{content.audience.microcopy}</p>
     </div>
 
-    <div class="static-questionnaire" aria-label="Static preview of research questions">
-      <section class="question-block">
-        <p class="question-number">Question 1</p>
-        <h3>{content.audience.heading}</h3>
-        <div class="static-options">
-          {content.audience.options.map((option) => (
-            <button type="button" disabled>{option}</button>
-          ))}
-        </div>
-      </section>
-
-      <section class="question-block question-block--muted">
-        <p class="question-number">Question 2</p>
-        <h3>{content.audience.followupQuestion}</h3>
-        <div class="static-options static-options--compact">
-          {content.audience.followupOptions.map((option) => (
-            <button type="button" disabled>{option}</button>
-          ))}
-        </div>
-      </section>
-
-      <section class="question-block question-block--muted">
-        <p class="question-number">Question 3</p>
-        <h3>{content.audience.fitQuestion}</h3>
-        <div class="static-options static-options--compact">
-          {content.audience.fitOptions.map((option) => (
-            <button type="button" disabled>{option}</button>
-          ))}
-        </div>
-      </section>
-    </div>
+    <AudienceResearch client:visible />
   </Section>
 
   <Section id="participate" class="participate" labelledby="participate-title">
@@ -220,16 +180,7 @@ import { homeContent as content } from "../../data/home";
       <p class="lead">{content.participate.body}</p>
     </div>
 
-    <div class="path-grid" aria-label="Participation paths">
-      {content.participate.paths.map((path, index) => (
-        <article class="path">
-          <p class="path-index">0{index + 1}</p>
-          <h3>{path.title}</h3>
-          <p>{path.body}</p>
-          <span class="path-cta">{path.cta}</span>
-        </article>
-      ))}
-    </div>
+    <ParticipationChoice client:visible />
   </Section>
 
   <Section id="trust" class="trust" tone="subtle" labelledby="trust-title">
@@ -277,9 +228,7 @@ import { homeContent as content } from "../../data/home";
   }
 
   .eyebrow,
-  .section-index,
-  .question-number,
-  .path-index {
+  .section-index {
     margin: 0;
     color: var(--accent);
     font-size: var(--text-label);
@@ -485,64 +434,16 @@ import { homeContent as content } from "../../data/home";
     gap: clamp(var(--space-8), 8vw, 8rem);
   }
 
+  .recall-grid > :global(astro-island) {
+    display: contents;
+  }
+
   .lead {
     margin: var(--space-5) 0 0;
     color: var(--text-secondary);
     font-size: var(--text-body-large);
   }
 
-  .recall-card {
-    border: 1px solid var(--border);
-    border-radius: var(--radius-surface);
-    padding: clamp(var(--space-6), 4vw, var(--space-9));
-    background: var(--surface);
-    box-shadow: var(--shadow-soft);
-  }
-
-  .returning-word {
-    margin: 0;
-    font-family: var(--font-editorial);
-    font-size: clamp(2.2rem, 5vw, 4rem);
-  }
-
-  .recall-question {
-    margin: var(--space-2) 0 var(--space-6);
-    color: var(--text-secondary);
-  }
-
-  .answer-list,
-  .static-options {
-    display: grid;
-    gap: var(--space-3);
-  }
-
-  .answer-list button,
-  .static-options button {
-    width: 100%;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-control);
-    padding: var(--space-4);
-    color: var(--text-primary);
-    background: transparent;
-    cursor: default;
-    text-align: left;
-  }
-
-  .answer-list button:first-child {
-    border-color: var(--border-strong);
-    background: var(--surface-subtle);
-  }
-
-  .recall-reveal {
-    display: grid;
-    margin-top: var(--space-12);
-    border-top: 1px solid var(--border);
-    padding-top: var(--space-9);
-    grid-template-columns: 1fr 1fr;
-    gap: clamp(var(--space-8), 8vw, 8rem);
-  }
-
-  .recall-reveal .editorial,
   .learning-close .editorial {
     margin: 0;
     font-size: clamp(1.9rem, 3.4vw, 3rem);
@@ -678,88 +579,6 @@ import { homeContent as content } from "../../data/home";
     color: var(--text-muted-on-dark);
   }
 
-  .static-questionnaire {
-    margin-top: var(--space-12);
-    border-top: 1px solid var(--border-on-dark);
-  }
-
-  .question-block {
-    display: grid;
-    border-bottom: 1px solid var(--border-on-dark);
-    padding-block: var(--space-8);
-    grid-template-columns: 0.35fr 0.8fr 1.2fr;
-    gap: var(--space-6);
-  }
-
-  .question-block h3 {
-    margin: 0;
-    color: var(--text-on-dark);
-    font-size: 1.2rem;
-    font-weight: 560;
-  }
-
-  .question-number {
-    color: var(--accent-on-dark);
-  }
-
-  .static-options {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .static-options button {
-    border-color: var(--border-on-dark);
-    color: var(--text-muted-on-dark);
-  }
-
-  .static-options--compact {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .question-block--muted {
-    opacity: 0.66;
-  }
-
-  .path-grid {
-    display: grid;
-    margin-top: var(--space-12);
-    border-top: 1px solid var(--border);
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .path {
-    min-height: 20rem;
-    border-bottom: 1px solid var(--border);
-    padding: var(--space-7);
-  }
-
-  .path:nth-child(odd) {
-    border-right: 1px solid var(--border);
-  }
-
-  .path-index {
-    color: var(--text-tertiary);
-  }
-
-  .path h3 {
-    margin: var(--space-10) 0 var(--space-4);
-    font-size: 1.5rem;
-    font-weight: 580;
-    letter-spacing: -0.025em;
-  }
-
-  .path > p:not(.path-index) {
-    max-width: 32rem;
-    margin: 0;
-    color: var(--text-secondary);
-  }
-
-  .path-cta {
-    display: inline-block;
-    margin-top: var(--space-7);
-    font-size: var(--text-small);
-    font-weight: 620;
-  }
-
   .trust-heading {
     margin-bottom: var(--space-7);
   }
@@ -821,7 +640,6 @@ import { homeContent as content } from "../../data/home";
     .exposure-grid,
     .meet-intro,
     .recall-grid,
-    .recall-reveal,
     .learning-intro,
     .vision-intro,
     .participate-intro {
@@ -871,10 +689,6 @@ import { homeContent as content } from "../../data/home";
       grid-row: auto;
     }
 
-    .question-block {
-      grid-template-columns: 0.25fr 0.75fr 1.3fr;
-    }
-
     .trust-grid {
       grid-template-columns: 1fr;
     }
@@ -897,8 +711,7 @@ import { homeContent as content } from "../../data/home";
 
     .steps,
     .status-lines,
-    .state-grid,
-    .path-grid {
+    .state-grid {
       grid-template-columns: 1fr;
     }
 
@@ -932,25 +745,6 @@ import { homeContent as content } from "../../data/home";
     .audience-intro h2,
     .audience-intro > p:last-child {
       grid-column: 1;
-    }
-
-    .question-block {
-      grid-template-columns: 1fr;
-      gap: var(--space-4);
-    }
-
-    .static-options,
-    .static-options--compact {
-      grid-template-columns: 1fr;
-    }
-
-    .path {
-      min-height: auto;
-      padding-inline: 0;
-    }
-
-    .path:nth-child(odd) {
-      border-right: 0;
     }
 
     .trust-grid article {

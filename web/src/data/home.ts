@@ -16,6 +16,15 @@ export type TrustItem = {
   external?: boolean;
 };
 
+export type ParticipationPath = {
+  id: "alpha" | "research" | "discussion" | "contribute";
+  title: string;
+  body: string;
+  cta: string;
+  href: string;
+  external?: boolean;
+};
+
 export const homeContent = {
   hero: {
     headline: "Learn words without making time for another learning app.",
@@ -188,6 +197,28 @@ export const homeContent = {
       "Possibly — I'd need evidence that it works.",
       "Probably not.",
     ],
+    controlFollowup: {
+      question: "What would you want more control over?",
+      options: [
+        "When VOCAB appears",
+        "How often",
+        "Which words",
+        "How recall happens",
+        "Data and privacy",
+        "All of the above",
+        "Something else",
+      ],
+    },
+    evidenceFollowup: {
+      question: "What evidence would matter most to you?",
+      options: [
+        "Better retention",
+        "Better recall",
+        "Useful vocabulary selection",
+        "Less study time",
+        "Long-term improvement",
+      ],
+    },
     microcopy:
       "Your answers help us understand the problem we're building around. You don't need to provide your email.",
   },
@@ -196,26 +227,35 @@ export const homeContent = {
     body: "VOCAB is early enough that real users can still influence what it becomes.",
     paths: [
       {
+        id: "alpha",
         title: "Try the alpha",
         body: "Use an unfinished version and help us learn what works, what interrupts, and what should change.",
         cta: "I'm interested in the alpha →",
+        href: "/participate",
       },
       {
+        id: "research",
         title: "Take part in research",
         body: "Help us understand how people learn, forget, recall, and use language.",
         cta: "Join the research →",
+        href: "/participate",
       },
       {
+        id: "discussion",
         title: "Discuss the product",
         body: "Have a useful perspective as a learner, educator, parent, researcher, or product builder?",
         cta: "Start a discussion →",
+        href: "/participate",
       },
       {
+        id: "contribute",
         title: "Contribute",
         body: "VOCAB's core is open source. Inspect it, challenge it, report issues, or help build it.",
         cta: "Explore the open-source project →",
+        href: "https://github.com/msaeedsaeedi/vocab",
+        external: true,
       },
-    ],
+    ] satisfies ParticipationPath[],
   },
   trust: {
     items: [

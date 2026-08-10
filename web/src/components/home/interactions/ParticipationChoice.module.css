@@ -1,0 +1,129 @@
+.grid {
+  display: grid;
+  margin-top: var(--space-12);
+  border-top: 1px solid var(--border);
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.choice {
+  min-height: 20rem;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: var(--space-7);
+  color: var(--text-primary);
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+
+.choice:nth-child(odd) {
+  border-right: 1px solid var(--border);
+}
+
+.choice:hover,
+.choice[data-selected="true"] {
+  background: var(--surface);
+}
+
+.choice[data-selected="true"] {
+  box-shadow: inset 0.2rem 0 0 var(--accent);
+}
+
+.index {
+  margin: 0;
+  color: var(--text-tertiary);
+  font-size: var(--text-label);
+  font-weight: 650;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.choice h3 {
+  margin: var(--space-10) 0 var(--space-4);
+  font-size: 1.5rem;
+  font-weight: 580;
+  letter-spacing: -0.025em;
+}
+
+.choice p:last-child {
+  max-width: 32rem;
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  border-bottom: 1px solid var(--border);
+  padding: var(--space-6) var(--space-7);
+  background: var(--surface);
+  animation: reveal-action 420ms ease-out both;
+}
+
+.action p {
+  margin: 0;
+  font-weight: 580;
+}
+
+.action a {
+  flex: none;
+  color: var(--text-primary);
+  font-size: var(--text-small);
+  font-weight: 620;
+  text-decoration: none;
+}
+
+.status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes reveal-action {
+  from {
+    opacity: 0;
+    transform: translateY(-0.3rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 42rem) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .choice {
+    min-height: auto;
+    padding-inline: 0;
+  }
+
+  .choice:nth-child(odd) {
+    border-right: 0;
+  }
+
+  .choice[data-selected="true"] {
+    padding-inline: var(--space-5);
+  }
+
+  .action {
+    align-items: flex-start;
+    padding-inline: 0;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .action {
+    animation: none;
+  }
+}

@@ -9,12 +9,17 @@
     "check": "astro check"
   },
   "dependencies": {
+    "@astrojs/react": "latest",
     "@fontsource-variable/fraunces": "latest",
     "@fontsource-variable/inter": "latest",
-    "astro": "latest"
+    "astro": "latest",
+    "react": "latest",
+    "react-dom": "latest"
   },
   "devDependencies": {
     "@astrojs/check": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
     "typescript": "^6.0.3"
   }
 }
