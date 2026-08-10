@@ -1,29 +1,48 @@
 ---
-import "@fontsource-variable/inter";
-import "@fontsource-variable/fraunces";
+import "../styles/fonts.css";
 import "../styles/global.css";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
-import SiteAnalytics from "../components/analytics/SiteAnalytics";
-import { site } from "../data/site";
+import SiteAnalytics from "../components/analytics/SiteAnalytics.astro";
+import { routeMetadata, site, type PublicRoute } from "../data/site";
+import { absoluteSiteUrl } from "../lib/site-url";
 
 type Props = {
   title?: string;
   description?: string;
+  noindex?: boolean;
 };
 
-const { title = site.defaultTitle, description = site.description } = Astro.props;
+const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+const metadata = routeMetadata[pathname as PublicRoute];
+const {
+  title = metadata?.title ?? site.defaultTitle,
+  description = metadata?.description ?? site.description,
+  noindex = false,
+} = Astro.props;
 const documentTitle = title === site.defaultTitle ? title : `${title} — ${site.name}`;
+const canonicalUrl = noindex ? undefined : absoluteSiteUrl(pathname);
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#f6f4ef" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={documentTitle} />
+    <meta property="og:description" content={description} />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={documentTitle} />
+    <meta name="twitter:description" content={description} />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>{documentTitle}</title>
   </head>
@@ -34,6 +53,6 @@ const documentTitle = title === site.defaultTitle ? title : `${title} — ${site
       <slot />
       <Footer />
     </div>
-    <SiteAnalytics client:load />
+    <SiteAnalytics />
   </body>
 </html>

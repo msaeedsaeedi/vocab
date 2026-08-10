@@ -1,9 +1,33 @@
 ---
-import PageShell from "../components/PageShell.astro";
-import { pageShells } from "../data/pages";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/Button.astro";
+import UtilityPage from "../components/UtilityPage.astro";
+import { site } from "../data/site";
 ---
 
 <BaseLayout title="Contact">
-  <PageShell {...pageShells.contact} />
+  <UtilityPage eyebrow="Contact" title="Start in the right place." intro="Choose the conversation closest to what you want to do.">
+    <section>
+      <h2>Alpha, research, or product discussion</h2>
+      <p>Choose a participation path for early product access, research participation, or a product conversation.</p>
+      <div class="utility-actions"><Button href="/participate#paths">Choose a participation path</Button></div>
+    </section>
+
+    <section>
+      <h2>Organizations and partners</h2>
+      <p>Use the partner route for research, education, technical collaboration, sponsorship, or strategic conversations.</p>
+      <div class="utility-actions"><Button href="/partners#partner-form" variant="secondary">Explore partnership</Button></div>
+    </section>
+
+    <section>
+      <h2>Code, issues, and contributions</h2>
+      <p>The repository is the clearest route for technical inspection, issue reports, and open-source contribution.</p>
+      <div class="utility-actions"><Button href={site.githubUrl} external variant="secondary">View GitHub</Button></div>
+    </section>
+
+    <section>
+      <h2>Privacy or terms</h2>
+      <p>Review the <a href="/privacy">privacy notice</a> or <a href="/terms">terms</a> first. If a question remains, use the product-discussion or partner route above and briefly identify the subject.</p>
+    </section>
+  </UtilityPage>
 </BaseLayout>

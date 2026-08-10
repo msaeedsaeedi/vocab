@@ -45,10 +45,8 @@ export const homeContent = {
   meetVocab: {
     heading: "Language learning that stays out of the way.",
     body: [
-      "VOCAB lives in the background of your computer.",
-      "It introduces vocabulary through the environment you're already using, gives you time to move on, and brings previously encountered words back later.",
-      "You don't need to keep a lesson open.",
-      "You keep doing what you were already doing.",
+      "VOCAB lives in the background of your computer, introducing vocabulary through the environment you're already using.",
+      "You move on. Previously encountered words return later, without a lesson remaining open.",
     ],
     steps: [
       {
@@ -57,7 +55,7 @@ export const homeContent = {
       },
       {
         title: "You carry on.",
-        body: "No lesson needs to remain open. You keep doing what you were already doing.",
+        body: "No lesson remains open. You keep doing what you were already doing.",
       },
       { title: "It comes back.", body: "Later, VOCAB attempts recall." },
       {
@@ -163,7 +161,7 @@ export const homeContent = {
       },
     ] satisfies StatusGroup[],
     exploringNote:
-      "We are also exploring directions such as voice interaction, pronunciation feedback, scenario-based practice, and more active forms of learning. These are directions, not promises.",
+      "Voice, pronunciation, scenarios, and active practice are exploratory directions, not promises.",
     principle: [
       "More intelligence should mean less work managing your learning.",
       "Not another dashboard to maintain.",
@@ -268,11 +266,11 @@ export const homeContent = {
       },
       {
         heading: "Still being figured out.",
-        body: "VOCAB is a research-stage product. Some parts already work. Others are being tested. Some of the larger ideas shown here are directions we're exploring rather than features we're promising.",
+        body: "VOCAB is a research-stage product. Some parts work today; others are still being tested.",
       },
       {
         heading: "Learning shouldn't require unnecessary surveillance.",
-        body: "As VOCAB explores signals around exposure, recall, and learning behavior, data collection should remain deliberate, understandable, and proportional to what the system actually needs.",
+        body: "Data collection should remain deliberate, understandable, and proportional to what the learning loop needs.",
       },
     ] satisfies TrustItem[],
     links: [

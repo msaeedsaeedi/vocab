@@ -1,0 +1,46 @@
+<script>
+  import { track } from "../../lib/analytics";
+
+  const pageName = window.location.pathname.replace(/^\/+|\/+$/g, "") || "home";
+  const viewed = new Set<string>();
+  const sections = document.querySelectorAll<HTMLElement>("[data-analytics-section]");
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const section = (entry.target as HTMLElement).dataset.analyticsSection;
+          if (!section || viewed.has(section)) continue;
+
+          viewed.add(section);
+          track("content_viewed", { page: pageName, section });
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.3 },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+  } else {
+    sections.forEach((section) => {
+      const name = section.dataset.analyticsSection;
+      if (name) track("content_viewed", { page: pageName, section: name });
+    });
+  }
+
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const link = target.closest<HTMLAnchorElement>("a[href]");
+    if (!link) return;
+
+    try {
+      if (new URL(link.href, window.location.href).hostname === "github.com") {
+        track("outbound_clicked", { destination: "github" });
+      }
+    } catch {
+      // Malformed and non-HTTP links are outside the analytics contract.
+    }
+  });
+</script>

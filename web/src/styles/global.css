@@ -8,7 +8,7 @@
   --surface-dark-raised: #292f2a;
   --text-primary: #20221f;
   --text-secondary: #555a53;
-  --text-tertiary: #767b73;
+  --text-tertiary: #676c65;
   --text-on-accent: #fbfaf7;
   --text-on-dark: #f3f1eb;
   --text-muted-on-dark: #b6bbb3;
@@ -49,6 +49,10 @@
 
   --content-max: 78rem;
   --content-narrow: 64rem;
+  --grid-label: clamp(8rem, 15vw, 12rem);
+  --grid-gutter: clamp(2rem, 6vw, 6rem);
+  --reading-width: 43rem;
+  --reading-wide: 58rem;
   --header-height: 4.75rem;
   --radius-control: 0.45rem;
   --radius-surface: 0.75rem;
@@ -70,13 +74,27 @@ html {
 }
 
 body {
-  min-width: 20rem;
   min-height: 100vh;
   margin: 0;
   color: var(--text-primary);
   background: var(--background);
   font-size: var(--text-body);
   line-height: 1.6;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p,
+li,
+a {
+  overflow-wrap: break-word;
 }
 
 button,
@@ -100,8 +118,13 @@ summary {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.section--dark :focus-visible,
+.editorial-section--dark :focus-visible {
+  outline-color: var(--accent-on-dark);
 }
 
 ::selection {
@@ -136,7 +159,15 @@ summary {
 
 .editorial {
   font-family: var(--font-editorial);
-  font-variation-settings: "opsz" 72, "SOFT" 50;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

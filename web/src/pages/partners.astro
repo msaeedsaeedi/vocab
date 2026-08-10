@@ -3,67 +3,39 @@ import "../styles/secondary.css";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import IntentForm from "../components/forms/IntentForm";
 import EditorialSection from "../components/secondary/EditorialSection.astro";
-import ItemGrid from "../components/secondary/ItemGrid.astro";
 import SecondaryHero from "../components/secondary/SecondaryHero.astro";
-import StatusColumns from "../components/secondary/StatusColumns.astro";
 import { partnersContent as content } from "../data/partners";
 ---
 
 <BaseLayout title="Partners">
-  <main id="main-content">
-    <SecondaryHero label="Partners" title={content.hero.heading} body={content.hero.body} note={content.hero.note} cta={content.hero.cta} href="#partner-form">
-      <div class="secondary-links"><a href="/research">Research →</a></div>
-    </SecondaryHero>
+  <main id="main-content" class="partners-page">
+    <SecondaryHero label="Partners" title={content.hero.heading} body={content.hero.body} note={content.hero.note} cta={content.hero.cta} href="#partner-form"><div class="secondary-links"><a href="/research">Inspect the research →</a></div></SecondaryHero>
 
-    <EditorialSection id="why-vocab" heading="Why VOCAB exists" eyebrow="The problem" tone="subtle">
-      <div class="secondary-prose"><p>{content.why.body}</p></div>
-    </EditorialSection>
-
-    <EditorialSection id="interesting" heading="What makes the work interesting" eyebrow="Open questions">
-      <ItemGrid items={content.interesting.items} columns={3} />
-      <p class="secondary-note note-end">{content.interesting.note}</p>
-    </EditorialSection>
-
-    <EditorialSection id="stage" heading="Current stage" eyebrow="Project status" tone="subtle">
-      <StatusColumns groups={content.stage.groups} note={content.stage.note} />
+    <EditorialSection id="why-vocab" heading="A different learning question" eyebrow="The premise" tone="subtle">
+      <div class="secondary-split"><div class="secondary-prose"><p>{content.why.body}</p></div><p class="secondary-quote">Can learning fit the routine instead of competing with it?</p></div>
     </EditorialSection>
 
     <EditorialSection id="collaborate" heading="Ways to collaborate" eyebrow="Collaboration">
-      <div class="collaboration-list">
-        {content.collaborate.map((item, index) => (
-          <article>
-            <span>0{index + 1}</span>
-            <div><h3>{item.title}</h3><p>{item.body}</p></div>
-            <a href={index === 2 ? "/open-source" : "#partner-form"}>{item.cta}</a>
-          </article>
-        ))}
-      </div>
+      <div class="collaboration-list">{content.collaborate.map((item, index) => <article><span>0{index + 1}</span><div><h3>{item.title}</h3><p>{item.body}</p></div><a href={index === 2 ? "/open-source" : "#partner-form"}>{item.cta}</a></article>)}</div>
     </EditorialSection>
 
-    <EditorialSection id="anti-partnership" heading={content.antiPartnership.heading} eyebrow="Alignment" tone="dark">
+    <EditorialSection id="alignment" heading={content.antiPartnership.heading} eyebrow="Alignment" tone="dark">
       <div class="secondary-split"><div class="secondary-prose"><p>{content.antiPartnership.body}</p></div><p class="secondary-quote">{content.antiPartnership.close}</p></div>
     </EditorialSection>
 
-    <EditorialSection id="open-core" heading="Open core. Clear boundaries." eyebrow="Project structure" tone="subtle">
-      <div class="secondary-prose"><p>{content.openCore.body}</p></div>
-    </EditorialSection>
-
-    <EditorialSection id="partner-form" heading={content.contact.heading} eyebrow="Start a conversation">
-      <div class="secondary-prose"><p>{content.contact.body}</p><p>{content.contact.noPitchDeck}</p></div>
-      <div class="partner-form"><IntentForm client:visible intent="partner" title={content.contact.heading} submitLabel={content.contact.cta} /></div>
-      <div class="secondary-links"><a href="/research">Research →</a><a href="/product">Product →</a><a href="/open-source">Open Source →</a></div>
+    <EditorialSection id="partner-form" heading={content.contact.heading} eyebrow="Start a conversation" tone="subtle">
+      <div class="form-intro"><p>{content.contact.body}</p><p>{content.contact.noPitchDeck}</p></div>
+      <div class="partner-form"><IntentForm client:visible intent="partner" title="Collaboration details" submitLabel={content.contact.cta} /></div>
+      <div class="secondary-links partner-links"><a href="/research">Research →</a><a href="/product">Product →</a><a href="/open-source">Open Source →</a></div>
     </EditorialSection>
   </main>
 </BaseLayout>
 
 <style>
-  .note-end { max-width: 50rem; margin: var(--space-6) 0 0 auto; }
-  .partner-form { max-width: 52rem; margin-top: var(--space-8); }
-  .collaboration-list { border-top: 1px solid var(--border); }
-  .collaboration-list article { display: grid; border-bottom: 1px solid var(--border); padding-block: var(--space-7); grid-template-columns: 0.2fr 1.6fr 0.55fr; gap: var(--space-6); align-items: start; }
+  .collaboration-list { max-width: var(--reading-wide); margin-left: calc(var(--grid-label) + var(--grid-gutter)); }
+  .collaboration-list article { display: grid; border-top: 1px solid var(--border); padding-block: var(--space-7); grid-template-columns: 3rem minmax(0, 1fr) auto; gap: var(--space-6); align-items: start; }
   .collaboration-list article > span { color: var(--text-tertiary); font-size: var(--text-label); }
-  .collaboration-list h3 { margin: 0 0 var(--space-3); font-size: 1.3rem; font-weight: 580; }
-  .collaboration-list p { max-width: 55rem; margin: 0; color: var(--text-secondary); line-height: 1.65; }
-  .collaboration-list a { color: var(--text-primary); font-size: var(--text-small); font-weight: 620; text-decoration: none; }
-  @media (max-width: 42rem) { .collaboration-list article { grid-template-columns: auto 1fr; } .collaboration-list article > a { grid-column: 2; } }
+  .collaboration-list h3,.collaboration-list p { margin: 0; }.collaboration-list h3 { font-size: 1.2rem; }.collaboration-list p { margin-top: var(--space-3); color: var(--text-secondary); line-height: 1.7; }.collaboration-list a { color: var(--text-primary); font-size: var(--text-small); font-weight: 620; text-decoration: none; }
+  .form-intro,.partner-form,.partner-links { max-width: var(--reading-wide); margin-left: calc(var(--grid-label) + var(--grid-gutter)); }.form-intro p { margin: 0; color: var(--text-secondary); font-size: var(--text-body-large); }.form-intro p + p { margin-top: var(--space-3); color: var(--text-tertiary); font-size: var(--text-small); }.partner-form { margin-top: var(--space-8); }
+  @media (max-width: 58rem) { .collaboration-list,.form-intro,.partner-form,.partner-links { margin-left: 0; }.collaboration-list article { grid-template-columns: 2rem 1fr; }.collaboration-list article > a { grid-column: 2; } }
 </style>

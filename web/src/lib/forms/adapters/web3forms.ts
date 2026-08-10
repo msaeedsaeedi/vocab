@@ -2,6 +2,7 @@ import { FormSubmissionError, type SubmissionIntent, type SubmissionPayload } fr
 
 const endpoint = "https://api.web3forms.com/submit";
 const accessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
+export const isWeb3FormsConfigured = Boolean(accessKey);
 
 const subjects: Record<SubmissionIntent, string> = {
   alpha: "VOCAB alpha testing interest",
@@ -19,7 +20,7 @@ export async function submitWithWeb3Forms(
   intent: SubmissionIntent,
   payload: SubmissionPayload,
 ): Promise<void> {
-  if (!accessKey) {
+  if (!isWeb3FormsConfigured || !accessKey) {
     throw new FormSubmissionError("Form submission is not configured.");
   }
 

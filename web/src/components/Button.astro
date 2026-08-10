@@ -17,8 +17,7 @@ const {
 <a
   class:list={["button", `button--${variant}`, className]}
   href={href}
-  target={external ? "_blank" : undefined}
-  rel={external ? "noreferrer" : undefined}
+  rel={external ? "external" : undefined}
 >
   <slot />
 </a>

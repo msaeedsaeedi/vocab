@@ -50,6 +50,22 @@ const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${
   </Container>
 </header>
 
+<script>
+  const mobileMenu = document.querySelector<HTMLDetailsElement>(".mobile-nav");
+  const menuSummary = mobileMenu?.querySelector<HTMLElement>("summary");
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !mobileMenu?.open) return;
+    mobileMenu.open = false;
+    menuSummary?.focus();
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!mobileMenu?.open || !(event.target instanceof Node) || mobileMenu.contains(event.target)) return;
+    mobileMenu.open = false;
+  });
+</script>
+
 <style>
   .site-header {
     position: relative;
@@ -106,6 +122,7 @@ const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${
 
   .mobile-nav summary {
     min-width: 3.25rem;
+    min-height: 2.75rem;
     padding-block: var(--space-3);
     color: var(--text-primary);
     cursor: pointer;
@@ -163,6 +180,12 @@ const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${
 
     .mobile-nav {
       display: block;
+    }
+  }
+
+  @media (max-width: 24rem) {
+    .mobile-nav__panel {
+      padding-inline: var(--space-4);
     }
   }
 </style>

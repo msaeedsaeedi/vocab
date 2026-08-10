@@ -1,0 +1,44 @@
+<figure class="timing-study">
+  <figcaption>Recall timing is a balance, not a fixed delay.</figcaption>
+  <div class="timing-study__plot" aria-hidden="true">
+    <span class="timing-study__curve"></span>
+    <i class="timing-study__point timing-study__point--exposure"></i>
+    <i class="timing-study__point timing-study__point--early"></i>
+    <i class="timing-study__point timing-study__point--useful"></i>
+    <i class="timing-study__point timing-study__point--late"></i>
+  </div>
+  <ol>
+    <li><span>Exposure</span><strong>word encountered</strong></li>
+    <li><span>Too soon</span><strong>little evidence</strong></li>
+    <li class="timing-study__focus"><span>Useful interval?</span><strong>still researching</strong></li>
+    <li><span>Too late</span><strong>earlier exposure fades</strong></li>
+  </ol>
+</figure>
+
+<style>
+  .timing-study {
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-surface);
+    padding: clamp(var(--space-5), 4vw, var(--space-8));
+    background: var(--surface);
+  }
+  figcaption { color: var(--text-secondary); font-size: var(--text-small); }
+  .timing-study__plot { position: relative; height: clamp(9rem, 24vw, 14rem); margin-block: var(--space-5); border-bottom: 1px solid var(--border-strong); }
+  .timing-study__curve { position: absolute; inset: 10% 0 0; border-top: 2px solid var(--accent); border-radius: 50% 50% 0 0; transform: skewY(-17deg); transform-origin: left; }
+  .timing-study__point { position: absolute; bottom: -0.35rem; width: 0.7rem; height: 0.7rem; border: 2px solid var(--surface); border-radius: 50%; background: var(--text-tertiary); }
+  .timing-study__point--exposure { left: 0; }
+  .timing-study__point--early { left: 29%; }
+  .timing-study__point--useful { left: 60%; background: var(--accent); box-shadow: 0 0 0 0.35rem rgb(56 93 80 / 0.13); }
+  .timing-study__point--late { right: 0; }
+  ol { display: grid; margin: 0; padding: 0; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); list-style: none; }
+  li { min-width: 0; }
+  li span, li strong { display: block; }
+  li span { color: var(--text-tertiary); font-size: var(--text-label); }
+  li strong { margin-top: var(--space-1); font-size: clamp(0.65rem, 1.3vw, var(--text-small)); font-weight: 570; line-height: 1.35; }
+  .timing-study__focus strong { color: var(--accent); }
+  @media (max-width: 32rem) {
+    .timing-study__plot { height: 8rem; }
+    ol { grid-template-columns: repeat(2, 1fr); gap: var(--space-5); }
+  }
+</style>

@@ -2,94 +2,84 @@
 import "../styles/secondary.css";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Button from "../components/Button.astro";
-import StatusLabel from "../components/StatusLabel.astro";
-import VisualPlaceholder from "../components/VisualPlaceholder.astro";
 import EditorialSection from "../components/secondary/EditorialSection.astro";
-import ItemGrid from "../components/secondary/ItemGrid.astro";
 import SecondaryHero from "../components/secondary/SecondaryHero.astro";
-import StatusColumns from "../components/secondary/StatusColumns.astro";
+import ProductScene from "../components/visuals/ProductScene.astro";
+import LearningLoop from "../components/visuals/LearningLoop.astro";
 import { productContent as content } from "../data/product";
 ---
 
 <BaseLayout title="Product">
-  <main id="main-content">
+  <main id="main-content" class="product-page">
     <SecondaryHero label="Product" title={content.hero.heading} body={content.hero.body} cta={content.hero.cta} href="/participate" status={content.hero.status} />
 
-    <EditorialSection id="after-install" heading={content.afterInstall.heading} eyebrow="Current" tone="subtle">
-      <p class="secondary-lead">{content.afterInstall.lead}</p>
-      <VisualPlaceholder label="[DESKTOP PRODUCT SCENE]" ratio="wide" />
-      <div class="secondary-spacer"><ItemGrid items={content.afterInstall.steps} /></div>
-    </EditorialSection>
+    <section class="product-stage" aria-labelledby="product-stage-title" data-analytics-section="after-install">
+      <div class="container">
+        <header class="product-stage__intro">
+          <p class="secondary-eyebrow">Current product</p>
+          <div><h2 id="product-stage-title">{content.afterInstall.heading}</h2><p>{content.afterInstall.lead}</p></div>
+        </header>
+        <ProductScene labelledby="product-scene-caption" />
+        <ol class="product-sequence">
+          {content.afterInstall.steps.map((step, index) => <li><span>0{index + 1}</span><div><h3>{step.title}</h3><p>{step.body}</p></div></li>)}
+        </ol>
+      </div>
+    </section>
 
-    <EditorialSection id="product-loop" heading={content.loop.heading} eyebrow="The current loop" tone="dark">
+    <EditorialSection id="product-loop" heading={content.loop.heading} eyebrow="Over time" tone="dark">
       <p class="secondary-quote">{content.loop.loop}</p>
-      <div class="secondary-close"><p>{content.loop.body}</p><VisualPlaceholder label="[EXPOSURE → RECALL LOOP]" ratio="wide" dark /></div>
+      <div class="loop-copy"><p>{content.loop.body}</p><LearningLoop dark /></div>
     </EditorialSection>
 
-    <EditorialSection id="adapts-today" heading="What VOCAB adapts today" eyebrow="Current">
-      <StatusLabel status="Current" />
-      <div class="secondary-spacer"><ItemGrid items={content.adapts.items} /></div>
-      <p class="secondary-note secondary-note--end">{content.adapts.note}</p>
-    </EditorialSection>
-
-    <EditorialSection id="hard-part" heading={content.hardPart.heading} eyebrow="Researching" tone="subtle">
-      <p class="secondary-lead">{content.hardPart.lead}</p>
-      <StatusLabel status="Researching" />
-      <div class="secondary-spacer"><ItemGrid items={content.hardPart.items} /></div>
-      <div class="secondary-links"><a href="/research">Explore the research →</a></div>
-    </EditorialSection>
-
-    <EditorialSection id="attention" heading={content.attention.heading} eyebrow="Product principle" tone="dark">
-      <div class="secondary-split">
-        <div class="secondary-prose"><p>{content.attention.body}</p></div>
-        <p class="secondary-quote">{content.attention.close}</p>
+    <EditorialSection id="current-and-research" heading="What works—and what remains difficult" eyebrow="Current / Researching">
+      <div class="product-status-pair">
+        <section><p class="status-word">Current</p><ul>{content.adapts.items.map((item) => <li><h3>{item.title}</h3><p>{item.body}</p></li>)}</ul><p class="secondary-note">{content.adapts.note}</p></section>
+        <section><p class="status-word">Researching</p><ul>{content.hardPart.items.map((item) => <li><h3>{item.title}</h3><p>{item.body}</p></li>)}</ul><a href="/research">Why timing is harder than it looks →</a></section>
       </div>
     </EditorialSection>
 
-    <EditorialSection id="learner-history" heading={content.history.heading} eyebrow="Continuity">
-      <div class="secondary-split">
-        <div class="secondary-prose"><p>{content.history.body}</p></div>
-        <p class="secondary-note">{content.history.note}</p>
+    <EditorialSection id="attention" heading={content.attention.heading} eyebrow="Product principle" tone="subtle">
+      <div class="secondary-split"><div class="secondary-prose"><p>{content.attention.body}</p></div><p class="secondary-quote">{content.attention.close}</p></div>
+    </EditorialSection>
+
+    <EditorialSection id="direction" heading="Local first. English first." eyebrow="Direction">
+      <div class="direction-copy">
+        <div><h3>{content.localFirst.heading}</h3><p>{content.localFirst.body}</p></div>
+        <div><h3>{content.englishFirst.heading}</h3><p>{content.englishFirst.body}</p><p class="secondary-note">{content.englishFirst.extended}</p></div>
       </div>
     </EditorialSection>
 
-    <EditorialSection id="local-first" heading={content.localFirst.heading} eyebrow="Exploring" tone="subtle">
-      <div class="secondary-split">
-        <div class="secondary-prose"><StatusLabel status="Exploring" /><p class="secondary-status-copy">{content.localFirst.body}</p></div>
-        <div><ul class="secondary-pill-list">{content.localFirst.items.map((item) => <li>{item}</li>)}</ul><p class="secondary-note">{content.localFirst.note}</p></div>
-      </div>
-    </EditorialSection>
-
-    <EditorialSection id="english-first" heading={content.englishFirst.heading} eyebrow="Exploring">
-      <div class="secondary-split">
-        <div class="secondary-prose"><StatusLabel status="Exploring" /><p class="secondary-status-copy">{content.englishFirst.body}</p><p>{content.englishFirst.extended}</p></div>
-        <ul class="secondary-pill-list">{content.englishFirst.items.map((item) => <li>{item}</li>)}</ul>
-      </div>
-    </EditorialSection>
-
-    <EditorialSection id="not-becoming" heading="What VOCAB is not trying to become" tone="dark">
-      <div class="secondary-prose"><p>{content.notBecoming.body}</p></div>
-      <ol class="secondary-principles">{content.notBecoming.points.map((point, index) => <li><span>0{index + 1}</span>{point}</li>)}</ol>
-    </EditorialSection>
-
-    <EditorialSection id="product-status" heading="Current / Researching / Exploring" eyebrow="Product status" tone="subtle">
-      <StatusColumns groups={content.status.groups} note={content.status.note} />
-    </EditorialSection>
-
-    <EditorialSection id="try-alpha" heading={content.cta.heading} eyebrow="Participate">
-      <div class="secondary-split">
-        <div class="secondary-prose"><p>{content.cta.body}</p></div>
-        <div><Button href="/participate">{content.cta.cta}</Button><div class="secondary-links"><a href="/participate">Take part in research →</a><a href="/open-source">Explore the open-source project →</a></div></div>
-      </div>
+    <EditorialSection id="try-alpha" heading={content.cta.heading} eyebrow="Participate" tone="dark">
+      <div class="secondary-split"><div class="secondary-prose"><p>{content.cta.body}</p></div><div><Button href="/participate">{content.cta.cta}</Button><div class="secondary-links"><a href="/open-source">Inspect the open-source project →</a></div></div></div>
     </EditorialSection>
   </main>
 </BaseLayout>
 
 <style>
-  .secondary-spacer { margin-top: var(--space-8); }
-  .secondary-note--end { max-width: 48rem; margin: var(--space-6) 0 0 auto; }
-  .secondary-status-copy { margin-top: var(--space-5) !important; }
-  .secondary-principles { display: grid; margin: var(--space-10) 0 0; padding: 0; list-style: none; }
-  .secondary-principles li { display: grid; border-top: 1px solid var(--border-on-dark); padding-block: var(--space-5); grid-template-columns: 0.25fr 1fr; color: var(--text-on-dark); }
-  .secondary-principles span { color: var(--text-muted-on-dark); font-size: var(--text-label); }
+  .product-stage { padding-block: 0 clamp(6rem, 12vw, 11rem); }
+  .product-stage__intro { display: grid; margin-bottom: var(--space-10); grid-template-columns: minmax(8rem, var(--grid-label)) minmax(0, var(--reading-width)); gap: var(--grid-gutter); }
+  .product-stage__intro h2 { margin: 0; font-size: var(--text-h2); line-height: 1.08; letter-spacing: -.04em; }
+  .product-stage__intro p:last-child { margin: var(--space-4) 0 0; color: var(--text-secondary); }
+  .product-sequence { display: grid; margin: var(--space-10) 0 0 calc(var(--grid-label) + var(--grid-gutter)); padding: 0; list-style: none; }
+  .product-sequence li { display: grid; border-top: 1px solid var(--border); padding-block: var(--space-5); grid-template-columns: 4rem 1fr; gap: var(--space-5); }
+  .product-sequence span { color: var(--text-tertiary); font-size: var(--text-label); }
+  .product-sequence h3, .product-sequence p { margin: 0; }
+  .product-sequence h3 { font-size: 1rem; font-weight: 620; }
+  .product-sequence p { margin-top: var(--space-2); color: var(--text-secondary); }
+  .loop-copy { display: grid; margin: var(--space-10) 0 0 calc(var(--grid-label) + var(--grid-gutter)); grid-template-columns: minmax(0, .7fr) minmax(20rem, 1fr); gap: var(--grid-gutter); align-items: end; }
+  .loop-copy > p { margin: 0; color: var(--text-muted-on-dark); font-size: var(--text-body-large); }
+  .product-status-pair { display: grid; margin-left: calc(var(--grid-label) + var(--grid-gutter)); grid-template-columns: repeat(2, 1fr); gap: var(--grid-gutter); }
+  .status-word { margin: 0 0 var(--space-7); color: var(--accent); font-size: var(--text-label); font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
+  .product-status-pair ul { margin: 0; padding: 0; list-style: none; }
+  .product-status-pair li { border-top: 1px solid var(--border); padding-block: var(--space-5); }
+  .product-status-pair h3, .product-status-pair li p { margin: 0; }
+  .product-status-pair h3 { font-size: 1rem; }
+  .product-status-pair li p { margin-top: var(--space-2); color: var(--text-secondary); font-size: var(--text-small); }
+  .product-status-pair a { display: inline-block; margin-top: var(--space-6); color: var(--text-primary); font-size: var(--text-small); font-weight: 620; text-decoration: none; }
+  .direction-copy { display: grid; margin-left: calc(var(--grid-label) + var(--grid-gutter)); grid-template-columns: repeat(2, 1fr); gap: var(--grid-gutter); }
+  .direction-copy h3 { margin: 0 0 var(--space-4); font-size: 1.25rem; }
+  .direction-copy p { margin: 0; color: var(--text-secondary); }
+  .direction-copy .secondary-note { margin-top: var(--space-4); }
+  @media (max-width: 58rem) { .product-stage__intro, .loop-copy, .product-status-pair, .direction-copy { grid-template-columns: 1fr; } .product-sequence, .loop-copy, .product-status-pair, .direction-copy { margin-left: 0; } }
+  @media (max-width: 42rem) { .product-stage__intro { grid-template-columns: 1fr; gap: var(--space-3); } .product-sequence li { grid-template-columns: 2.5rem 1fr; } }
 </style>

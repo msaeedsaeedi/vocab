@@ -26,20 +26,22 @@ export default function ParticipatePaths() {
         ))}
       </div>
 
+      <p className={styles.status} aria-live="polite">
+        {selected ? `${selected.title} selected. ${selected.id === "contribute" ? "Contribution link available below." : "Participation form available below."}` : ""}
+      </p>
+
       {selected?.id === "contribute" ? (
-        <div className={styles.panel} aria-live="polite">
+        <div className={styles.panel}>
           <>
             <p>{participateContent.context.noWaitlist}</p>
-            <a href={selected.href} target="_blank" rel="noreferrer">{selected.cta}</a>
+            <a href={selected.href} rel="external">{selected.cta}</a>
           </>
         </div>
       ) : selected ? (
         <div className={styles.formPanel}>
           <IntentForm intent={selected.id} title={selected.title} submitLabel={selected.cta} />
         </div>
-      ) : (
-        <div className={styles.status} aria-live="polite" />
-      )}
+      ) : null}
     </div>
   );
 }

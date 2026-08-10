@@ -1,7 +1,6 @@
 ---
 import "../styles/secondary.css";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Button from "../components/Button.astro";
 import EditorialSection from "../components/secondary/EditorialSection.astro";
 import ParticipatePaths from "../components/secondary/ParticipatePaths";
 import SecondaryHero from "../components/secondary/SecondaryHero.astro";
@@ -9,48 +8,25 @@ import { participateContent as content } from "../data/participate";
 ---
 
 <BaseLayout title="Participate">
-  <main id="main-content">
+  <main id="main-content" class="participate-page">
     <SecondaryHero label="Participate" title={content.hero.heading} body={content.hero.body} />
 
     <EditorialSection id="paths" heading="Choose how you want to take part." eyebrow="Choose a path" tone="subtle">
       <ParticipatePaths client:visible />
     </EditorialSection>
 
-    <EditorialSection id="participation-context" heading="What happens when you choose a path?" eyebrow="Your intent">
-      <div class="secondary-split"><div class="secondary-prose"><p>{content.context.body}</p></div><p class="secondary-quote">{content.context.noWaitlist}</p></div>
+    <EditorialSection id="expectations" heading="Honest feedback is the useful kind" eyebrow="What we ask" tone="dark">
+      <div class="expectation-layout"><p>{content.expectations.lead}</p><ul>{content.expectations.items.map((item) => <li>{item}</li>)}</ul><blockquote>{content.expectations.close}</blockquote></div>
     </EditorialSection>
 
-    <EditorialSection id="unsure" heading="Not sure where you fit?" eyebrow="Start nearby" tone="subtle">
-      <div class="secondary-prose"><p>{content.unsure.body}</p></div>
-      <div class="secondary-links">{content.unsure.links.map((link) => <a href="#paths">{link}</a>)}</div>
-    </EditorialSection>
-
-    <EditorialSection id="parents" heading="A note for parents and educators" eyebrow="Younger learners">
-      <div class="secondary-split"><div class="secondary-prose"><p>{content.parents.body}</p></div><div><Button href="/contact" variant="secondary">{content.parents.cta}</Button></div></div>
-    </EditorialSection>
-
-    <EditorialSection id="expectations" heading="What we ask from participants" eyebrow="Useful feedback" tone="dark">
-      <p class="secondary-lead">{content.expectations.lead}</p>
-      <ul class="expectation-list">{content.expectations.items.map((item, index) => <li><span>0{index + 1}</span>{item}</li>)}</ul>
-      <p class="secondary-quote expectation-close">{content.expectations.close}</p>
-    </EditorialSection>
-
-    <EditorialSection id="ready" heading="Ready?" eyebrow="Choose your next step" tone="subtle">
-      <div class="ready-grid">{content.ready.map((item, index) => <article><span>0{index + 1}</span><h3>{item.title}</h3><a href={index === 2 ? "https://github.com/msaeedsaeedi/vocab" : "#paths"}>{item.cta}</a></article>)}</div>
+    <EditorialSection id="parents" heading="For parents and educators" eyebrow="Younger learners">
+      <div class="secondary-split"><div class="secondary-prose"><p>{content.parents.body}</p></div><div class="secondary-links"><a href="/contact">{content.parents.cta}</a><a href="/open-source">Contribute on GitHub →</a></div></div>
     </EditorialSection>
   </main>
 </BaseLayout>
 
 <style>
-  .expectation-list { display: grid; margin: 0; padding: 0; grid-template-columns: repeat(2, 1fr); list-style: none; }
-  .expectation-list li { display: grid; border-top: 1px solid var(--border-on-dark); padding: var(--space-5); grid-template-columns: 0.25fr 1fr; color: var(--text-on-dark); }
-  .expectation-list span { color: var(--text-muted-on-dark); font-size: var(--text-label); }
-  .expectation-close { margin-top: var(--space-10); }
-  .ready-grid { display: grid; border-top: 1px solid var(--border); grid-template-columns: repeat(3, 1fr); }
-  .ready-grid article { min-height: 14rem; border-bottom: 1px solid var(--border); padding: var(--space-6); }
-  .ready-grid article + article { border-left: 1px solid var(--border); }
-  .ready-grid span { color: var(--text-tertiary); font-size: var(--text-label); }
-  .ready-grid h3 { margin: var(--space-7) 0 var(--space-5); font-size: 1.2rem; font-weight: 580; }
-  .ready-grid a { color: var(--text-primary); font-size: var(--text-small); font-weight: 620; text-decoration: none; }
-  @media (max-width: 42rem) { .expectation-list, .ready-grid { grid-template-columns: 1fr; } .expectation-list li { padding-inline: 0; } .ready-grid article { min-height: auto; padding-inline: 0; } .ready-grid article + article { border-left: 0; } }
+  .expectation-layout { display: grid; margin-left: calc(var(--grid-label) + var(--grid-gutter)); grid-template-columns: .6fr 1fr; gap: var(--grid-gutter); }
+  .expectation-layout > p { margin: 0; color: var(--text-muted-on-dark); font-size: var(--text-body-large); }.expectation-layout ul { margin: 0; padding: 0; list-style: none; }.expectation-layout li { border-top: 1px solid var(--border-on-dark); padding-block: var(--space-4); color: var(--text-on-dark); }.expectation-layout blockquote { grid-column: 2; margin: var(--space-7) 0 0; font-family: var(--font-editorial); font-size: clamp(1.6rem, 3vw, 2.5rem); line-height: 1.25; }
+  @media (max-width: 58rem) { .expectation-layout { margin-left: 0; grid-template-columns: 1fr; }.expectation-layout blockquote { grid-column: 1; } }
 </style>

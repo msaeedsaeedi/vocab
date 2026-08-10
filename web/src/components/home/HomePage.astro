@@ -2,7 +2,7 @@
 import Button from "../Button.astro";
 import Section from "../Section.astro";
 import StatusLabel from "../StatusLabel.astro";
-import VisualPlaceholder from "../VisualPlaceholder.astro";
+import ProductScene from "../visuals/ProductScene.astro";
 import { homeContent as content } from "../../data/home";
 import AudienceResearch from "./interactions/AudienceResearch";
 import ExposureMarker from "./interactions/ExposureMarker";
@@ -19,16 +19,14 @@ import RecallDemo from "./interactions/RecallDemo";
         <Button href="#experience">{content.hero.primaryCta}</Button>
         <p class="hero-status">{content.hero.status}</p>
       </div>
-      <div class="hero-visual" aria-label="Reserved space for a desktop product scene">
-        <VisualPlaceholder label="[DESKTOP PRODUCT SCENE]" ratio="wide" dark />
-        <p class="ambient-word" aria-hidden="true">meticulous</p>
+      <div class="hero-visual">
+        <ProductScene labelledby="home-product-scene-caption" />
       </div>
     </div>
   </Section>
 
-  <Section id="experience" class="exposure" tone="subtle" labelledby="exposure-title">
+  <Section id="experience" class="exposure" labelledby="exposure-title">
     <div class="section-heading split-heading">
-      <p class="section-index" aria-hidden="true">01</p>
       <div>
         <p class="eyebrow">Experience the problem</p>
         <h2 id="exposure-title">{content.exposure.heading}</h2>
@@ -50,17 +48,12 @@ import RecallDemo from "./interactions/RecallDemo";
   <Section id="meet-vocab" class="meet" tone="dark" labelledby="meet-title">
     <div class="meet-intro">
       <div class="section-heading">
-        <p class="section-index section-index--dark" aria-hidden="true">02</p>
         <p class="eyebrow eyebrow--dark">Meet VOCAB</p>
         <h2 id="meet-title">{content.meetVocab.heading}</h2>
       </div>
       <div class="prose prose--dark">
         {content.meetVocab.body.map((paragraph) => <p>{paragraph}</p>)}
       </div>
-    </div>
-
-    <div class="meet-visual">
-      <VisualPlaceholder label="[EXPOSURE → RECALL LOOP]" ratio="wide" dark />
     </div>
 
     <ol class="steps">
@@ -85,11 +78,10 @@ import RecallDemo from "./interactions/RecallDemo";
     </div>
   </Section>
 
-  <Section id="recall" class="recall" labelledby="recall-title">
+  <Section id="recall" class="recall" tone="dark" labelledby="recall-title">
     <div class="recall-grid">
       <div class="recall-copy">
-        <p class="section-index" aria-hidden="true">03</p>
-        <p class="eyebrow">Recall returns</p>
+        <p class="eyebrow eyebrow--dark">Recall returns</p>
         <h2 id="recall-title">{content.recall.heading}</h2>
         <p class="lead">{content.recall.lead}</p>
       </div>
@@ -101,7 +93,6 @@ import RecallDemo from "./interactions/RecallDemo";
   <Section id="learning" class="learning" tone="subtle" labelledby="learning-title">
     <div class="learning-intro">
       <div class="section-heading">
-        <p class="section-index" aria-hidden="true">04</p>
         <p class="eyebrow">What we're learning</p>
         <h2 id="learning-title">{content.learning.heading}</h2>
       </div>
@@ -131,7 +122,6 @@ import RecallDemo from "./interactions/RecallDemo";
   <Section id="vision" class="vision" labelledby="vision-title">
     <div class="vision-intro">
       <div class="section-heading">
-        <p class="section-index" aria-hidden="true">05</p>
         <p class="eyebrow">Where VOCAB could go</p>
         <h2 id="vision-title">{content.vision.heading}</h2>
       </div>
@@ -161,9 +151,8 @@ import RecallDemo from "./interactions/RecallDemo";
 
   <Section id="fit" class="audience" tone="dark" labelledby="fit-title">
     <div class="audience-intro">
-      <p class="section-index section-index--dark" aria-hidden="true">06</p>
       <p class="eyebrow eyebrow--dark">Does this sound like you?</p>
-      <h2 id="fit-title">{content.audience.heading}</h2>
+      <h2 id="fit-title">A few questions about your routine.</h2>
       <p>{content.audience.microcopy}</p>
     </div>
 
@@ -173,7 +162,6 @@ import RecallDemo from "./interactions/RecallDemo";
   <Section id="participate" class="participate" labelledby="participate-title">
     <div class="participate-intro">
       <div>
-        <p class="section-index" aria-hidden="true">07</p>
         <p class="eyebrow">Choose how to participate</p>
         <h2 id="participate-title">{content.participate.heading}</h2>
       </div>
@@ -183,10 +171,10 @@ import RecallDemo from "./interactions/RecallDemo";
     <ParticipationChoice client:visible />
   </Section>
 
-  <Section id="trust" class="trust" tone="subtle" labelledby="trust-title">
+  <Section id="trust" class="trust" labelledby="trust-title">
     <div class="trust-heading">
-      <p class="section-index" aria-hidden="true">08</p>
-      <h2 id="trust-title" class="visually-hidden">Closing trust layer</h2>
+      <p class="eyebrow">A project still taking shape</p>
+      <h2 id="trust-title">Open about the work.</h2>
     </div>
 
     <div class="trust-grid">
@@ -197,8 +185,7 @@ import RecallDemo from "./interactions/RecallDemo";
           {item.cta && (
             <a
               href={item.href}
-              target={item.external ? "_blank" : undefined}
-              rel={item.external ? "noreferrer" : undefined}
+              rel={item.external ? "external" : undefined}
             >
               {item.cta}
             </a>
@@ -265,21 +252,6 @@ import RecallDemo from "./interactions/RecallDemo";
     position: relative;
   }
 
-  .hero-visual :global(.placeholder) {
-    box-shadow: var(--shadow-product);
-  }
-
-  .ambient-word {
-    position: absolute;
-    right: clamp(1rem, 4vw, 3rem);
-    bottom: clamp(1rem, 4vw, 3rem);
-    margin: 0;
-    color: var(--text-on-dark);
-    font-family: var(--font-editorial);
-    font-size: clamp(1.5rem, 3vw, 2.75rem);
-    font-weight: 450;
-  }
-
   .section-heading h2,
   .recall-copy h2,
   .audience-intro h2,
@@ -293,9 +265,7 @@ import RecallDemo from "./interactions/RecallDemo";
   }
 
   .split-heading {
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    align-items: start;
+    margin-left: calc(var(--grid-label) + var(--grid-gutter));
   }
 
   .exposure-grid {
@@ -370,22 +340,17 @@ import RecallDemo from "./interactions/RecallDemo";
     color: var(--text-on-dark);
   }
 
-  .meet-visual {
-    margin-top: var(--space-12);
-  }
-
   .steps {
     display: grid;
-    margin: var(--space-10) 0 0;
+    margin: var(--space-12) 0 0;
     padding: 0;
     grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--border-on-dark);
     list-style: none;
   }
 
   .steps li {
-    min-height: 15rem;
-    border-left: 1px solid var(--border-on-dark);
-    padding: var(--space-5);
+    padding: var(--space-6) var(--space-6) var(--space-6) 0;
   }
 
   .step-number {
@@ -433,6 +398,15 @@ import RecallDemo from "./interactions/RecallDemo";
     align-items: center;
     gap: clamp(var(--space-8), 8vw, 8rem);
   }
+
+  :global(.recall.section--dark) {
+    border-top: 1px solid var(--border-on-dark);
+    padding-block: clamp(7rem, 14vw, 12rem);
+    background: var(--surface-dark-raised);
+  }
+
+  .recall-copy h2 { color: var(--text-on-dark); font-family: var(--font-editorial); font-weight: 450; }
+  .recall-copy .lead { color: var(--text-muted-on-dark); }
 
   .recall-grid > :global(astro-island) {
     display: contents;
@@ -580,21 +554,23 @@ import RecallDemo from "./interactions/RecallDemo";
   }
 
   .trust-heading {
-    margin-bottom: var(--space-7);
+    display: grid;
+    margin-bottom: var(--space-12);
+    grid-template-columns: minmax(8rem, var(--grid-label)) 1fr;
+    gap: var(--grid-gutter);
   }
+
+  .trust-heading h2 { max-width: 18ch; margin: 0; font-family: var(--font-editorial); font-size: var(--text-h2); font-weight: 450; line-height: 1.15; }
 
   .trust-grid {
     display: grid;
-    border-block: 1px solid var(--border-strong);
     grid-template-columns: repeat(3, 1fr);
+    gap: clamp(var(--space-8), 7vw, var(--space-12));
   }
 
   .trust-grid article {
-    padding: var(--space-7);
-  }
-
-  .trust-grid article + article {
-    border-left: 1px solid var(--border-strong);
+    border-top: 1px solid var(--border);
+    padding: var(--space-6) 0 0;
   }
 
   .trust-grid h3 {
@@ -621,18 +597,9 @@ import RecallDemo from "./interactions/RecallDemo";
 
   .trust-links {
     display: flex;
+    margin-top: var(--space-10);
     justify-content: flex-end;
     gap: var(--space-7);
-  }
-
-  .visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    clip-path: inset(50%);
-    white-space: nowrap;
   }
 
   @media (max-width: 58rem) {
@@ -694,15 +661,13 @@ import RecallDemo from "./interactions/RecallDemo";
     }
 
     .trust-grid article + article {
-      border-top: 1px solid var(--border-strong);
       border-left: 0;
     }
   }
 
   @media (max-width: 42rem) {
     .split-heading {
-      grid-template-columns: auto 1fr;
-      gap: var(--space-5);
+      margin-left: 0;
     }
 
     .word {
@@ -718,7 +683,6 @@ import RecallDemo from "./interactions/RecallDemo";
     .steps li,
     .steps li:nth-child(3),
     .steps li:nth-child(4) {
-      min-height: auto;
       border-top: 1px solid var(--border-on-dark);
       border-left: 0;
       padding: var(--space-6) 0;
@@ -750,6 +714,8 @@ import RecallDemo from "./interactions/RecallDemo";
     .trust-grid article {
       padding-inline: 0;
     }
+
+    .trust-heading { grid-template-columns: 1fr; gap: var(--space-3); }
 
     .trust-links {
       align-items: flex-start;

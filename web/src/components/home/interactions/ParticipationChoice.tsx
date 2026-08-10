@@ -34,14 +34,17 @@ export default function ParticipationChoice() {
         ))}
       </div>
 
+      <p className={styles.status} aria-live="polite">
+        {selected ? `${selected.title} selected. ${selected.id === "contribute" ? "Contribution link available below." : "Participation form available below."}` : ""}
+      </p>
+
       {selected?.id === "contribute" ? (
-        <div className={styles.action} aria-live="polite">
+        <div className={styles.action}>
           <>
             <p>{selected.title}</p>
             <a
               href={selected.href}
-              target={selected.external ? "_blank" : undefined}
-              rel={selected.external ? "noreferrer" : undefined}
+              rel={selected.external ? "external" : undefined}
             >
               {selected.cta}
             </a>
@@ -51,9 +54,7 @@ export default function ParticipationChoice() {
         <div className={styles.formPanel}>
           <IntentForm intent={selected.id} title={selected.title} submitLabel={selected.cta} />
         </div>
-      ) : (
-        <div className={styles.status} aria-live="polite" />
-      )}
+      ) : null}
     </div>
   );
 }

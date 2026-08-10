@@ -1,9 +1,28 @@
 ---
-import PageShell from "../components/PageShell.astro";
-import { pageShells } from "../data/pages";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import UtilityPage from "../components/UtilityPage.astro";
+import { site } from "../data/site";
 ---
 
 <BaseLayout title="License">
-  <PageShell {...pageShells.license} />
+  <UtilityPage eyebrow="Legal" title="License" intro="VOCAB’s core application is open source under the GNU General Public License, version 3.0.">
+    <section>
+      <h2>Project software</h2>
+      <p>The repository currently distributes VOCAB’s software under GPL-3.0. The license permits use, inspection, modification, and redistribution subject to its conditions, including source and license obligations for covered distributions.</p>
+      <div class="utility-actions">
+        <a href={`${site.githubUrl}/blob/main/LICENSE`} rel="external">Read the full license on GitHub →</a>
+        <a href={site.githubUrl} rel="external">Inspect the repository →</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Scope</h2>
+      <p>The full license text in the repository is authoritative for the software it covers. Unless a file says otherwise, do not assume that third-party dependencies, fonts, trademarks, or separately published website content carry the same license.</p>
+    </section>
+
+    <section>
+      <h2>No warranty</h2>
+      <p>The GPL includes important warranty and liability terms. This page is a plain-language orientation, not a replacement for the license text or legal advice.</p>
+    </section>
+  </UtilityPage>
 </BaseLayout>

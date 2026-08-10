@@ -1,0 +1,57 @@
+---
+interface Props { dark?: boolean; }
+const { dark = false } = Astro.props as Props;
+const stages = ["Exposure", "Recall", "Feedback", "Adaptation", "Return"];
+---
+
+<figure class:list={["learning-loop", { "learning-loop--dark": dark }]}> 
+  <figcaption>VOCAB’s continuing learning loop</figcaption>
+  <ol>
+    {stages.map((stage, index) => (
+      <li>
+        <span aria-hidden="true">0{index + 1}</span>
+        <strong>{stage}</strong>
+        {index < stages.length - 1 && <i aria-hidden="true">→</i>}
+      </li>
+    ))}
+  </ol>
+</figure>
+
+<style>
+  .learning-loop { margin: 0; }
+  figcaption {
+    margin-bottom: var(--space-4);
+    color: var(--text-tertiary);
+    font-size: var(--text-label);
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+  ol {
+    display: grid;
+    margin: 0;
+    border-block: 1px solid var(--border);
+    padding: 0;
+    grid-template-columns: repeat(5, 1fr);
+    list-style: none;
+  }
+  li { position: relative; min-width: 0; padding: var(--space-6) var(--space-4); }
+  li + li { border-left: 1px solid var(--border); }
+  span { display: block; margin-bottom: var(--space-8); color: var(--text-tertiary); font-size: var(--text-label); }
+  strong { font-size: clamp(0.8rem, 1.4vw, 1rem); font-weight: 580; }
+  i { position: absolute; z-index: 1; top: 50%; right: -0.65rem; color: var(--accent); font-style: normal; transform: translateY(-50%); }
+  .learning-loop--dark ol { border-color: var(--border-on-dark); }
+  .learning-loop--dark li + li { border-color: var(--border-on-dark); }
+  .learning-loop--dark figcaption,
+  .learning-loop--dark span { color: var(--text-muted-on-dark); }
+  .learning-loop--dark strong { color: var(--text-on-dark); }
+  .learning-loop--dark i { color: var(--accent-on-dark); }
+
+  @media (max-width: 42rem) {
+    ol { grid-template-columns: 1fr; }
+    li { display: grid; padding-inline: 0; grid-template-columns: 3rem 1fr; align-items: center; }
+    li + li { border-top: 1px solid var(--border); border-left: 0; }
+    .learning-loop--dark li + li { border-color: var(--border-on-dark); }
+    span { margin: 0; }
+    i { top: auto; right: auto; bottom: -0.75rem; left: 1rem; transform: rotate(90deg); }
+  }
+</style>

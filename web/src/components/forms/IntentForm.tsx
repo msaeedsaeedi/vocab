@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode, type SyntheticEvent } from "react";
 import { homeContent } from "../../data/home";
 import { track } from "../../lib/analytics";
-import { submitParticipationForm, type SubmissionIntent } from "../../lib/forms";
+import { isFormSubmissionConfigured, submitParticipationForm, type SubmissionIntent } from "../../lib/forms";
 import styles from "./IntentForm.module.css";
 
 type Props = {
@@ -129,7 +129,14 @@ const fieldsByIntent: Record<SubmissionIntent, () => ReactNode> = {
 export default function IntentForm({ intent, title, submitLabel }: Props) {
   const [status, setStatus] = useState<"idle" | "validation" | "loading" | "success" | "error">("idle");
   const started = useRef(false);
+  const successRef = useRef<HTMLDivElement>(null);
   const Fields = fieldsByIntent[intent];
+  const headingId = `${intent}-form-heading`;
+  const messageId = `${intent}-form-message`;
+
+  useEffect(() => {
+    if (status === "success") successRef.current?.focus();
+  }, [status]);
 
   const markStarted = () => {
     if (started.current) return;
@@ -166,9 +173,18 @@ export default function IntentForm({ intent, title, submitLabel }: Props) {
     }
   };
 
+  if (!isFormSubmissionConfigured) {
+    return (
+      <div className={styles.unavailable} role="status">
+        <h3>Form temporarily unavailable.</h3>
+        <p>This participation route is not configured yet. No information has been collected. You can still <a href="/open-source">inspect the open-source project</a>.</p>
+      </div>
+    );
+  }
+
   if (status === "success") {
     return (
-      <div className={styles.success} role="status" tabIndex={-1}>
+      <div ref={successRef} className={styles.success} role="status" tabIndex={-1}>
         <h3>Thank you.</h3>
         <p>Your response has been sent. We’ll use it only for the participation path you chose.</p>
       </div>
@@ -183,20 +199,23 @@ export default function IntentForm({ intent, title, submitLabel }: Props) {
       onInvalidCapture={() => setStatus("validation")}
       onInputCapture={() => status === "validation" && setStatus("idle")}
       aria-busy={status === "loading"}
+      aria-labelledby={headingId}
     >
-      <h3 className={styles.heading}>{title}</h3>
+      <h3 id={headingId} className={styles.heading}>{title}</h3>
       <input className={styles.honeypot} type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <div className={styles.fields}><Fields /></div>
       <div className={styles.actions}>
-        <button className={styles.submit} type="submit" disabled={status === "loading"}>
+        <button className={styles.submit} type="submit" disabled={status === "loading"} aria-describedby={messageId}>
           {status === "loading" ? "Sending…" : submitLabel}
         </button>
-        <p className={`${styles.message} ${status === "error" || status === "validation" ? styles.error : ""}`} role={status === "error" || status === "validation" ? "alert" : undefined}>
+        <p id={messageId} className={`${styles.message} ${status === "error" || status === "validation" ? styles.error : ""}`} role={status === "error" || status === "validation" ? "alert" : "status"}>
           {status === "error"
             ? "We couldn’t send this right now. Please check your connection and try again."
             : status === "validation"
               ? "Please complete the required fields and check their format."
-              : "Only the information in this form is submitted with your identity."}
+              : status === "loading"
+                ? "Sending your response…"
+                : <>Only the information in this form is submitted with your identity. <a href="/privacy">Privacy details</a>.</>}
         </p>
       </div>
     </form>

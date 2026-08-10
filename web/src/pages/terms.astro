@@ -1,9 +1,38 @@
 ---
-import PageShell from "../components/PageShell.astro";
-import { pageShells } from "../data/pages";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import UtilityPage from "../components/UtilityPage.astro";
 ---
 
 <BaseLayout title="Terms">
-  <PageShell {...pageShells.terms} />
+  <UtilityPage eyebrow="Legal" title="Terms" intro="These terms describe use of the VOCAB website and its research-stage materials." updated="10 August 2026">
+    <section>
+      <h2>Research-stage project</h2>
+      <p>VOCAB is experimental software and an active research project. Website descriptions distinguish current behavior from work being researched or explored. Exploring statements are not promises of future features, availability, or outcomes.</p>
+    </section>
+
+    <section>
+      <h2>No learning guarantee</h2>
+      <p>The website shares a product thesis and open questions; it does not guarantee language-learning results. VOCAB is not a substitute for professional educational, medical, or other specialist advice.</p>
+    </section>
+
+    <section>
+      <h2>Open-source software</h2>
+      <p>Use, copying, modification, and distribution of repository software are governed by the license included with that repository. See the <a href="/license">license page</a> for the current project license.</p>
+    </section>
+
+    <section>
+      <h2>Acceptable use</h2>
+      <p>Do not misuse the website, attempt to disrupt its operation, submit unlawful or harmful material, impersonate another person, or interfere with other visitors’ access.</p>
+    </section>
+
+    <section>
+      <h2>Availability and external services</h2>
+      <p>The website, alpha, research activities, and participation paths may change or be unavailable. Links and configured submission services operated by third parties are subject to their own terms.</p>
+    </section>
+
+    <section>
+      <h2>Questions</h2>
+      <p>Use the <a href="/contact">contact page</a> to choose the route that best matches your question.</p>
+    </section>
+  </UtilityPage>
 </BaseLayout>

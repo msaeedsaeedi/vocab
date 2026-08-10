@@ -1,9 +1,35 @@
 ---
-import PageShell from "../components/PageShell.astro";
-import { pageShells } from "../data/pages";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import UtilityPage from "../components/UtilityPage.astro";
 ---
 
 <BaseLayout title="Privacy">
-  <PageShell {...pageShells.privacy} />
+  <UtilityPage eyebrow="Legal" title="Privacy" intro="The website is designed to keep anonymous behavior separate from anything you deliberately submit with your identity." updated="10 August 2026">
+    <section>
+      <h2>Anonymous website analytics</h2>
+      <p>If analytics is enabled, VOCAB records only the interactions listed in the website analytics specification: viewed content sections, recall outcomes, research selections, participation intent, and exits to GitHub.</p>
+      <p>Analytics events contain controlled labels and the page path. They do not contain form fields, email addresses, free-text answers, session replay, fingerprints, or unnecessary identifiers. If analytics is not configured, these events are discarded in the browser.</p>
+    </section>
+
+    <section>
+      <h2>Participation submissions</h2>
+      <p>Alpha, research, product-discussion, and partner forms collect only the fields shown before you submit. These identified submissions are sent directly to the configured form provider and are not copied into anonymous analytics.</p>
+      <p>If the form service is not configured or unavailable, the site does not retain a partial submission.</p>
+    </section>
+
+    <section>
+      <h2>Data kept in this browser</h2>
+      <p>The homepage uses session storage to remember when the example word was exposed and, if you choose one, which learning problem felt closest. That information supports the delayed recall interaction and can prefill the related research form. It stays in the current browser session and is not submitted automatically.</p>
+    </section>
+
+    <section>
+      <h2>Services and links</h2>
+      <p>When configured, anonymous events are sent to Plausible and identified form submissions are sent to Web3Forms. External links, including GitHub, are governed by the destination’s own privacy terms.</p>
+    </section>
+
+    <section>
+      <h2>Your choice</h2>
+      <p>You can browse the public site without submitting a form. Browser privacy tools may block analytics without affecting the core website. To ask about a submission or request its deletion, start from the <a href="/contact">contact page</a> and identify the participation path you used.</p>
+    </section>
+  </UtilityPage>
 </BaseLayout>

@@ -17,8 +17,7 @@ import { footerGroups, site } from "../data/site";
                 <li>
                   <a
                     href={link.href}
-                    target={link.external ? "_blank" : undefined}
-                    rel={link.external ? "noreferrer" : undefined}
+                    rel={link.external ? "external" : undefined}
                   >
                     {link.label}
                   </a>
@@ -109,6 +108,17 @@ import { footerGroups, site } from "../data/site";
     .site-footer__nav {
       grid-template-columns: repeat(2, 1fr);
       row-gap: var(--space-8);
+    }
+
+    .site-footer__nav a {
+      display: inline-block;
+      padding-block: var(--space-1);
+    }
+  }
+
+  @media (max-width: 24rem) {
+    .site-footer__nav {
+      grid-template-columns: 1fr;
     }
   }
 </style>

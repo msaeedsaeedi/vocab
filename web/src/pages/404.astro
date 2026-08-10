@@ -1,17 +1,18 @@
 ---
 import Button from "../components/Button.astro";
-import PageShell from "../components/PageShell.astro";
+import UtilityPage from "../components/UtilityPage.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<BaseLayout title="Page not found">
-  <PageShell eyebrow="404" title="Page not found.">
-    <div class="action"><Button href="/">Return home</Button></div>
-  </PageShell>
+<BaseLayout title="Page not found" description="The requested VOCAB page could not be found." noindex>
+  <UtilityPage eyebrow="404" title="Page not found." intro="The address may have changed, or the page may never have existed.">
+    <section>
+      <h2>Continue exploring</h2>
+      <p>Return to the project overview or choose a way to take part.</p>
+      <div class="utility-actions">
+        <Button href="/">Return home</Button>
+        <Button href="/participate" variant="secondary">Participate</Button>
+      </div>
+    </section>
+  </UtilityPage>
 </BaseLayout>
-
-<style>
-  .action {
-    margin-top: var(--space-7);
-  }
-</style>

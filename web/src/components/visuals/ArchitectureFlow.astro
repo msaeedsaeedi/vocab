@@ -1,0 +1,36 @@
+---
+const stages = ["Vocabulary", "Desktop exposure", "Recall", "Feedback history", "Future decisions"];
+---
+
+<figure class="architecture-flow">
+  <figcaption>Current local learning flow</figcaption>
+  <ol>
+    {stages.map((stage, index) => (
+      <li>
+        <span aria-hidden="true">0{index + 1}</span>
+        <strong>{stage}</strong>
+        {index < stages.length - 1 && <i aria-hidden="true">→</i>}
+      </li>
+    ))}
+  </ol>
+  <p>local application · continuing learner history</p>
+</figure>
+
+<style>
+  .architecture-flow { margin: 0; border: 1px solid var(--border-on-dark); border-radius: var(--radius-surface); padding: clamp(var(--space-5), 4vw, var(--space-8)); background: var(--surface-dark-raised); }
+  figcaption { margin-bottom: var(--space-6); color: var(--text-muted-on-dark); font-size: var(--text-label); letter-spacing: 0.07em; text-transform: uppercase; }
+  ol { display: grid; margin: 0; padding: 0; grid-template-columns: repeat(5, 1fr); list-style: none; }
+  li { position: relative; min-width: 0; border-block: 1px solid var(--border-on-dark); padding: var(--space-5) var(--space-4); }
+  li + li { border-left: 1px solid var(--border-on-dark); }
+  span { display: block; margin-bottom: var(--space-6); color: var(--text-muted-on-dark); font-size: var(--text-label); }
+  strong { color: var(--text-on-dark); font-size: clamp(0.75rem, 1.3vw, 0.95rem); font-weight: 570; }
+  i { position: absolute; z-index: 1; top: 50%; right: -0.65rem; color: var(--accent-on-dark); font-style: normal; transform: translateY(-50%); }
+  p { margin: var(--space-6) 0 0; color: var(--text-muted-on-dark); font-size: var(--text-small); }
+  @media (max-width: 48rem) {
+    ol { grid-template-columns: 1fr; }
+    li { display: grid; padding-inline: 0; grid-template-columns: 3rem 1fr; align-items: center; }
+    li + li { border-top: 0; border-left: 0; }
+    span { margin: 0; }
+    i { top: auto; right: auto; bottom: -0.75rem; left: 1rem; transform: rotate(90deg); }
+  }
+</style>

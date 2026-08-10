@@ -3,11 +3,12 @@
 }
 
 .card {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-surface);
+  border: 0;
+  border-left: 1px solid var(--accent-on-dark);
+  border-radius: 0;
   padding: clamp(var(--space-6), 4vw, var(--space-9));
-  background: var(--surface);
-  box-shadow: var(--shadow-soft);
+  color: var(--text-on-dark);
+  background: transparent;
 }
 
 .returning {
@@ -22,7 +23,7 @@
 
 .question {
   margin: var(--space-2) 0 var(--space-6);
-  color: var(--text-secondary);
+  color: var(--text-muted-on-dark);
 }
 
 .answers {
@@ -32,23 +33,23 @@
 
 .answer {
   width: 100%;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-on-dark);
   border-radius: var(--radius-control);
   padding: var(--space-4);
-  color: var(--text-primary);
+  color: var(--text-on-dark);
   background: transparent;
   cursor: pointer;
   text-align: left;
 }
 
 .answer:hover {
-  border-color: var(--border-strong);
-  background: var(--surface-subtle);
+  border-color: var(--accent-on-dark);
+  background: var(--surface-dark-raised);
 }
 
 .answer[data-selected="true"] {
-  border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+  border-color: var(--accent-on-dark);
+  background: var(--surface-dark-raised);
 }
 
 .answer[data-result="correct"][data-selected="true"] {
@@ -58,20 +59,20 @@
 .feedback {
   min-height: 1.6rem;
   margin: var(--space-5) 0 0;
-  color: var(--text-secondary);
+  color: var(--text-muted-on-dark);
   font-size: var(--text-small);
   font-weight: 600;
 }
 
 .feedback[data-result="correct"] {
-  color: var(--success);
+  color: var(--accent-on-dark);
 }
 
 .reveal {
   display: grid;
   grid-column: 1 / -1;
   margin-top: var(--space-12);
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--border-on-dark);
   padding-top: var(--space-9);
   grid-template-columns: 1fr 1fr;
   gap: clamp(var(--space-8), 8vw, 8rem);
@@ -87,7 +88,7 @@
 
 .revealBody p {
   margin: 0;
-  color: var(--text-secondary);
+  color: var(--text-muted-on-dark);
 }
 
 .revealBody p + p {

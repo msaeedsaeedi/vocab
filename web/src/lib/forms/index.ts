@@ -1,4 +1,5 @@
 import { submitWithWeb3Forms } from "./adapters/web3forms";
+export { isWeb3FormsConfigured as isFormSubmissionConfigured } from "./adapters/web3forms";
 import type { SubmissionIntent, SubmissionPayload } from "./types";
 
 export function submitParticipationForm(

@@ -2,62 +2,61 @@
 import "../styles/secondary.css";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Button from "../components/Button.astro";
-import StatusLabel from "../components/StatusLabel.astro";
-import VisualPlaceholder from "../components/VisualPlaceholder.astro";
 import EditorialSection from "../components/secondary/EditorialSection.astro";
-import ItemGrid from "../components/secondary/ItemGrid.astro";
 import SecondaryHero from "../components/secondary/SecondaryHero.astro";
-import StatusColumns from "../components/secondary/StatusColumns.astro";
+import ArchitectureFlow from "../components/visuals/ArchitectureFlow.astro";
 import { openSourceContent as content } from "../data/open-source";
-
 const github = "https://github.com/msaeedsaeedi/vocab";
 ---
 
 <BaseLayout title="Open Source">
-  <main id="main-content">
+  <main id="main-content" class="source-page">
     <SecondaryHero label="Open Source" title={content.hero.heading} body={content.hero.body} cta={content.hero.cta} href={github} external />
 
-    <EditorialSection id="why-open" heading="Why open source matters here" eyebrow="Inspectable learning" tone="subtle">
-      <div class="secondary-split"><div class="secondary-prose"><p>{content.why.body}</p></div><p class="secondary-quote">{content.why.close}</p></div>
-    </EditorialSection>
-
-    <EditorialSection id="what-is-open" heading="What is open today" eyebrow="Current">
-      <div class="secondary-split"><div class="secondary-prose"><StatusLabel status="Current" /><p class="status-copy">{content.openToday.body}</p></div><div><p class="secondary-note">{content.openToday.note}</p><div class="secondary-links"><a href={github}>{content.openToday.links.repository}</a><a href="/license">{content.openToday.links.license}</a></div></div></div>
+    <EditorialSection id="what-is-open" heading="The core is open today" eyebrow="GPL-3.0" tone="subtle">
+      <div class="source-open"><div><p>{content.openToday.body}</p><p class="secondary-note">{content.openToday.note}</p></div><nav aria-label="Project links"><a href={github}>{content.openToday.links.repository}</a><a href="/license">{content.openToday.links.license}</a></nav></div>
     </EditorialSection>
 
     <EditorialSection id="architecture" heading="How the system fits together" eyebrow="Current architecture" tone="dark">
       <p class="secondary-lead">{content.architecture.lead}</p>
-      <VisualPlaceholder label="[OPEN SOURCE ARCHITECTURE VISUAL]" ratio="wide" dark />
-      <div class="architecture-steps"><ItemGrid items={content.architecture.steps} ordered columns={3} /></div>
-      <p class="secondary-note architecture-note">{content.architecture.note}</p>
+      <ArchitectureFlow />
+      <ol class="architecture-list">{content.architecture.steps.map((step, index) => <li><span>0{index + 1}</span><div><h3>{step.title}</h3><p>{step.body}</p></div></li>)}</ol>
+      <p class="architecture-note">{content.architecture.note}</p>
     </EditorialSection>
 
-    <EditorialSection id="local-first" heading="Local first" eyebrow="Exploring" tone="subtle">
-      <div class="secondary-split"><div class="secondary-prose"><StatusLabel status="Exploring" /><p class="status-copy">{content.localFirst.body}</p></div><div><ul class="secondary-pill-list">{content.localFirst.items.map((item) => <li>{item}</li>)}</ul><p class="secondary-note">{content.localFirst.note}</p></div></div>
-    </EditorialSection>
-
-    <EditorialSection id="problems" heading="The interesting problems are not only technical." eyebrow="Across disciplines">
-      <ItemGrid items={content.problems.questions} columns={3} />
-      <p class="secondary-note note-end">{content.problems.note}</p>
+    <EditorialSection id="why-open" heading="Inspectable learning mechanics" eyebrow="Why open">
+      <div class="secondary-split"><div class="secondary-prose"><p>{content.why.body}</p></div><p class="secondary-quote">{content.why.close}</p></div>
     </EditorialSection>
 
     <EditorialSection id="contribute-areas" heading="Where contributors can help" eyebrow="Contribute" tone="subtle">
-      <ItemGrid items={content.contribute.items} columns={3} />
-      <p class="secondary-note note-end">{content.contribute.note}</p>
+      <ul class="contributor-list">{content.contribute.items.map((item) => <li><h3>{item.title}</h3><p>{item.body}</p></li>)}</ul>
+      <p class="contributor-note">{content.contribute.note}</p>
     </EditorialSection>
 
-    <EditorialSection id="directions" heading="Current engineering and research directions" eyebrow="Project status">
-      <StatusColumns groups={content.directions.groups} note={content.directions.note} />
+    <EditorialSection id="local-first" heading="Local first, with clear boundaries" eyebrow="Direction">
+      <div class="secondary-split"><div class="secondary-prose"><p>{content.localFirst.body}</p></div><div><p class="secondary-note">Connected services being explored separately:</p><ul class="secondary-pill-list">{content.localFirst.items.map((item) => <li>{item}</li>)}</ul><p class="secondary-note">{content.localFirst.note}</p></div></div>
     </EditorialSection>
 
     <EditorialSection id="contribute" heading={content.cta.heading} eyebrow="Repository" tone="dark">
-      <div class="secondary-split"><div class="secondary-prose"><p>{content.cta.body}</p></div><div><Button href={github} external>{content.cta.links.github}</Button><div class="secondary-links"><a href={`${github}/issues`}>{content.cta.links.issues}</a><a href={`${github}/discussions`}>{content.cta.links.discussions}</a><a href="/research">{content.cta.links.research}</a><a href="/participate">{content.cta.links.alpha}</a></div></div></div>
+      <div class="secondary-split"><div class="secondary-prose"><p>{content.cta.body}</p></div><div><Button href={github} external>{content.cta.links.github}</Button><div class="secondary-links"><a href={`${github}/issues`}>{content.cta.links.issues}</a><a href={`${github}/discussions`}>{content.cta.links.discussions}</a><a href="/research">Explore the research →</a></div></div></div>
     </EditorialSection>
   </main>
 </BaseLayout>
 
 <style>
-  .status-copy { margin-top: var(--space-5) !important; }
-  .architecture-steps { margin-top: var(--space-8); }
-  .architecture-note, .note-end { max-width: 50rem; margin: var(--space-6) 0 0 auto; }
+  .source-open { display: grid; margin-left: calc(var(--grid-label) + var(--grid-gutter)); grid-template-columns: 1fr auto; gap: var(--grid-gutter); }
+  .source-open p { max-width: var(--reading-width); margin: 0; color: var(--text-secondary); font-size: var(--text-body-large); }
+  .source-open .secondary-note { margin-top: var(--space-4); font-size: var(--text-small); }
+  .source-open nav { display: grid; align-content: start; gap: var(--space-4); }
+  .source-open a { color: var(--text-primary); font-size: var(--text-small); font-weight: 620; text-decoration: none; }
+  .architecture-list { display: grid; margin: var(--space-10) 0 0 calc(var(--grid-label) + var(--grid-gutter)); padding: 0; list-style: none; }
+  .architecture-list li { display: grid; border-top: 1px solid var(--border-on-dark); padding-block: var(--space-5); grid-template-columns: 4rem minmax(0, 1fr); gap: var(--space-5); }
+  .architecture-list span { color: var(--text-muted-on-dark); font-size: var(--text-label); }
+  .architecture-list h3, .architecture-list p { margin: 0; }.architecture-list h3 { font-size: 1rem; }.architecture-list p { margin-top: var(--space-2); color: var(--text-muted-on-dark); }
+  .architecture-note, .contributor-note { max-width: var(--reading-width); margin: var(--space-6) 0 0 calc(var(--grid-label) + var(--grid-gutter)); color: var(--text-muted-on-dark); font-size: var(--text-small); }
+  .contributor-list { max-width: var(--reading-wide); margin: 0 0 0 calc(var(--grid-label) + var(--grid-gutter)); padding: 0; list-style: none; }
+  .contributor-list li { display: grid; border-top: 1px solid var(--border); padding-block: var(--space-6); grid-template-columns: .45fr 1fr; gap: var(--grid-gutter); }.contributor-list h3,.contributor-list p { margin: 0; }.contributor-list h3 { font-size: 1.05rem; }.contributor-list p { color: var(--text-secondary); }
+  .contributor-note { color: var(--text-tertiary); }
+  @media (max-width: 58rem) { .source-open { grid-template-columns: 1fr; }.source-open,.architecture-list,.architecture-note,.contributor-list,.contributor-note { margin-left: 0; } }
+  @media (max-width: 42rem) { .architecture-list li { grid-template-columns: 2.5rem 1fr; }.contributor-list li { grid-template-columns: 1fr; gap: var(--space-2); } }
 </style>
