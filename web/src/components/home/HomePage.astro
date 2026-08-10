@@ -1,0 +1,966 @@
+---
+import Button from "../Button.astro";
+import Section from "../Section.astro";
+import StatusLabel from "../StatusLabel.astro";
+import VisualPlaceholder from "../VisualPlaceholder.astro";
+import { homeContent as content } from "../../data/home";
+---
+
+<main id="main-content">
+  <Section class="home-hero" labelledby="home-title">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1 id="home-title">{content.hero.headline}</h1>
+        <p class="hero-body">{content.hero.body}</p>
+        <Button href="#experience">{content.hero.primaryCta}</Button>
+        <p class="hero-status">{content.hero.status}</p>
+      </div>
+      <div class="hero-visual" aria-label="Reserved space for a desktop product scene">
+        <VisualPlaceholder label="[DESKTOP PRODUCT SCENE]" ratio="wide" dark />
+        <p class="ambient-word" aria-hidden="true">meticulous</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="experience" class="exposure" tone="subtle" labelledby="exposure-title">
+    <div class="section-heading split-heading">
+      <p class="section-index" aria-hidden="true">01</p>
+      <div>
+        <p class="eyebrow">Experience the problem</p>
+        <h2 id="exposure-title">{content.exposure.heading}</h2>
+      </div>
+    </div>
+    <div class="exposure-grid">
+      <article class="word-study">
+        <p class="word">{content.exposure.word}</p>
+        <p class="definition">{content.exposure.definition}</p>
+        <p class="example">{content.exposure.example}</p>
+      </article>
+      <div class="prose prose--large">
+        {content.exposure.body.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </div>
+  </Section>
+
+  <Section id="meet-vocab" class="meet" tone="dark" labelledby="meet-title">
+    <div class="meet-intro">
+      <div class="section-heading">
+        <p class="section-index section-index--dark" aria-hidden="true">02</p>
+        <p class="eyebrow eyebrow--dark">Meet VOCAB</p>
+        <h2 id="meet-title">{content.meetVocab.heading}</h2>
+      </div>
+      <div class="prose prose--dark">
+        {content.meetVocab.body.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </div>
+
+    <div class="meet-visual">
+      <VisualPlaceholder label="[EXPOSURE → RECALL LOOP]" ratio="wide" dark />
+    </div>
+
+    <ol class="steps">
+      {content.meetVocab.steps.map((step, index) => (
+        <li>
+          <span class="step-number">0{index + 1}</span>
+          <h3>{step.title}</h3>
+          <p>{step.body}</p>
+        </li>
+      ))}
+    </ol>
+
+    <div class="status-lines">
+      <div>
+        <StatusLabel status="Current" />
+        <p>{content.meetVocab.current}</p>
+      </div>
+      <div>
+        <StatusLabel status="Researching" />
+        <p>{content.meetVocab.researching}</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="recall" class="recall" labelledby="recall-title">
+    <div class="recall-grid">
+      <div class="recall-copy">
+        <p class="section-index" aria-hidden="true">03</p>
+        <p class="eyebrow">Recall returns</p>
+        <h2 id="recall-title">{content.recall.heading}</h2>
+        <p class="lead">{content.recall.lead}</p>
+      </div>
+
+      <div class="recall-card" aria-label="Static preview of the recall interaction">
+        <p class="returning-word">meticulous</p>
+        <p class="recall-question">{content.recall.question}</p>
+        <div class="answer-list" role="group" aria-label="Recall answers">
+          {content.recall.answers.map((answer) => (
+            <button type="button" disabled>{answer}</button>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="recall-reveal">
+      <p class="editorial">{content.recall.revealHeading}</p>
+      <div class="prose">
+        {content.recall.revealBody.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </div>
+  </Section>
+
+  <Section id="learning" class="learning" tone="subtle" labelledby="learning-title">
+    <div class="learning-intro">
+      <div class="section-heading">
+        <p class="section-index" aria-hidden="true">04</p>
+        <p class="eyebrow">What we're learning</p>
+        <h2 id="learning-title">{content.learning.heading}</h2>
+      </div>
+      <div class="prose prose--large">
+        {content.learning.lead.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </div>
+
+    <ol class="question-list">
+      {content.learning.questions.map((item, index) => (
+        <li>
+          <span>0{index + 1}</span>
+          <div>
+            <h3>{item.question}</h3>
+            <p>{item.answer}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <div class="learning-close">
+      <p class="editorial">{content.learning.close.join(" ")}</p>
+      <Button href="/research" variant="text">{content.learning.link}</Button>
+    </div>
+  </Section>
+
+  <Section id="vision" class="vision" labelledby="vision-title">
+    <div class="vision-intro">
+      <div class="section-heading">
+        <p class="section-index" aria-hidden="true">05</p>
+        <p class="eyebrow">Where VOCAB could go</p>
+        <h2 id="vision-title">{content.vision.heading}</h2>
+      </div>
+      <div class="prose prose--large">
+        {content.vision.body.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </div>
+
+    <div class="state-grid">
+      {content.vision.groups.map((group) => (
+        <section class:list={["state-group", { "state-group--exploring": group.status === "Exploring" }]}>
+          <StatusLabel status={group.status} />
+          <ul>
+            {group.items.map((item) => <li>{item}</li>)}
+          </ul>
+        </section>
+      ))}
+    </div>
+
+    <p class="exploring-note">{content.vision.exploringNote}</p>
+
+    <blockquote id="philosophy" class="principle editorial">
+      {content.vision.principle.map((line) => <span>{line}</span>)}
+    </blockquote>
+    <p class="trust-note">{content.vision.trustNote}</p>
+  </Section>
+
+  <Section id="fit" class="audience" tone="dark" labelledby="fit-title">
+    <div class="audience-intro">
+      <p class="section-index section-index--dark" aria-hidden="true">06</p>
+      <p class="eyebrow eyebrow--dark">Does this sound like you?</p>
+      <h2 id="fit-title">{content.audience.heading}</h2>
+      <p>{content.audience.microcopy}</p>
+    </div>
+
+    <div class="static-questionnaire" aria-label="Static preview of research questions">
+      <section class="question-block">
+        <p class="question-number">Question 1</p>
+        <h3>{content.audience.heading}</h3>
+        <div class="static-options">
+          {content.audience.options.map((option) => (
+            <button type="button" disabled>{option}</button>
+          ))}
+        </div>
+      </section>
+
+      <section class="question-block question-block--muted">
+        <p class="question-number">Question 2</p>
+        <h3>{content.audience.followupQuestion}</h3>
+        <div class="static-options static-options--compact">
+          {content.audience.followupOptions.map((option) => (
+            <button type="button" disabled>{option}</button>
+          ))}
+        </div>
+      </section>
+
+      <section class="question-block question-block--muted">
+        <p class="question-number">Question 3</p>
+        <h3>{content.audience.fitQuestion}</h3>
+        <div class="static-options static-options--compact">
+          {content.audience.fitOptions.map((option) => (
+            <button type="button" disabled>{option}</button>
+          ))}
+        </div>
+      </section>
+    </div>
+  </Section>
+
+  <Section id="participate" class="participate" labelledby="participate-title">
+    <div class="participate-intro">
+      <div>
+        <p class="section-index" aria-hidden="true">07</p>
+        <p class="eyebrow">Choose how to participate</p>
+        <h2 id="participate-title">{content.participate.heading}</h2>
+      </div>
+      <p class="lead">{content.participate.body}</p>
+    </div>
+
+    <div class="path-grid" aria-label="Participation paths">
+      {content.participate.paths.map((path, index) => (
+        <article class="path">
+          <p class="path-index">0{index + 1}</p>
+          <h3>{path.title}</h3>
+          <p>{path.body}</p>
+          <span class="path-cta">{path.cta}</span>
+        </article>
+      ))}
+    </div>
+  </Section>
+
+  <Section id="trust" class="trust" tone="subtle" labelledby="trust-title">
+    <div class="trust-heading">
+      <p class="section-index" aria-hidden="true">08</p>
+      <h2 id="trust-title" class="visually-hidden">Closing trust layer</h2>
+    </div>
+
+    <div class="trust-grid">
+      {content.trust.items.map((item) => (
+        <article>
+          <h3>{item.heading}</h3>
+          <p>{item.body}</p>
+          {item.cta && (
+            <a
+              href={item.href}
+              target={item.external ? "_blank" : undefined}
+              rel={item.external ? "noreferrer" : undefined}
+            >
+              {item.cta}
+            </a>
+          )}
+        </article>
+      ))}
+    </div>
+
+    <nav class="trust-links" aria-label="Continue exploring VOCAB">
+      {content.trust.links.map((link) => <a href={link.href}>{link.label}</a>)}
+    </nav>
+  </Section>
+</main>
+
+<style>
+  :global(.home-hero.section) {
+    min-height: calc(100svh - var(--header-height));
+    padding-block: clamp(4rem, 8vw, 7rem);
+  }
+
+  .hero-grid {
+    display: grid;
+    min-height: calc(100svh - var(--header-height) - 8rem);
+    grid-template-columns: minmax(0, 0.92fr) minmax(24rem, 1.08fr);
+    align-items: center;
+    gap: clamp(var(--space-8), 7vw, 7rem);
+  }
+
+  .eyebrow,
+  .section-index,
+  .question-number,
+  .path-index {
+    margin: 0;
+    color: var(--accent);
+    font-size: var(--text-label);
+    font-weight: 650;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .hero-copy h1 {
+    max-width: 12ch;
+    margin: 0;
+    font-size: var(--text-display);
+    font-weight: 570;
+    letter-spacing: -0.055em;
+    line-height: 0.98;
+  }
+
+  .hero-body {
+    max-width: 40rem;
+    margin: var(--space-7) 0;
+    color: var(--text-secondary);
+    font-size: var(--text-body-large);
+    line-height: 1.65;
+  }
+
+  .hero-status {
+    max-width: 34rem;
+    margin: var(--space-6) 0 0;
+    color: var(--text-tertiary);
+    font-size: var(--text-small);
+  }
+
+  .hero-visual {
+    position: relative;
+  }
+
+  .hero-visual :global(.placeholder) {
+    box-shadow: var(--shadow-product);
+  }
+
+  .ambient-word {
+    position: absolute;
+    right: clamp(1rem, 4vw, 3rem);
+    bottom: clamp(1rem, 4vw, 3rem);
+    margin: 0;
+    color: var(--text-on-dark);
+    font-family: var(--font-editorial);
+    font-size: clamp(1.5rem, 3vw, 2.75rem);
+    font-weight: 450;
+  }
+
+  .section-heading h2,
+  .recall-copy h2,
+  .audience-intro h2,
+  .participate-intro h2 {
+    max-width: 18ch;
+    margin: var(--space-4) 0 0;
+    font-size: var(--text-h2);
+    font-weight: 580;
+    letter-spacing: -0.04em;
+    line-height: 1.08;
+  }
+
+  .split-heading {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    align-items: start;
+  }
+
+  .exposure-grid {
+    display: grid;
+    margin-top: var(--space-12);
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    gap: clamp(var(--space-8), 8vw, 8rem);
+  }
+
+  .word-study {
+    border-top: 1px solid var(--border-strong);
+    padding-top: var(--space-7);
+  }
+
+  .word {
+    margin: 0;
+    font-family: var(--font-editorial);
+    font-size: clamp(3.5rem, 8vw, 7.5rem);
+    font-weight: 430;
+    letter-spacing: -0.045em;
+    line-height: 1;
+  }
+
+  .definition {
+    margin: var(--space-6) 0 var(--space-2);
+    font-weight: 600;
+  }
+
+  .example {
+    margin: 0;
+    color: var(--text-tertiary);
+    font-family: var(--font-editorial);
+    font-style: italic;
+  }
+
+  .prose p {
+    margin: 0;
+    color: var(--text-secondary);
+  }
+
+  .prose p + p {
+    margin-top: var(--space-4);
+  }
+
+  .prose--large p {
+    font-size: var(--text-body-large);
+    line-height: 1.7;
+  }
+
+  .prose--dark p {
+    color: var(--text-muted-on-dark);
+  }
+
+  .meet-intro,
+  .learning-intro,
+  .vision-intro,
+  .participate-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    gap: clamp(var(--space-8), 8vw, 8rem);
+  }
+
+  .section-index--dark,
+  .eyebrow--dark {
+    color: var(--accent-on-dark);
+  }
+
+  .meet-intro .section-heading h2,
+  .audience-intro h2 {
+    color: var(--text-on-dark);
+  }
+
+  .meet-visual {
+    margin-top: var(--space-12);
+  }
+
+  .steps {
+    display: grid;
+    margin: var(--space-10) 0 0;
+    padding: 0;
+    grid-template-columns: repeat(4, 1fr);
+    list-style: none;
+  }
+
+  .steps li {
+    min-height: 15rem;
+    border-left: 1px solid var(--border-on-dark);
+    padding: var(--space-5);
+  }
+
+  .step-number {
+    color: var(--text-muted-on-dark);
+    font-size: var(--text-label);
+  }
+
+  .steps h3 {
+    margin: var(--space-8) 0 var(--space-3);
+    color: var(--text-on-dark);
+    font-size: 1.1rem;
+    font-weight: 570;
+  }
+
+  .steps p,
+  .status-lines p {
+    margin: 0;
+    color: var(--text-muted-on-dark);
+    font-size: var(--text-small);
+  }
+
+  .status-lines {
+    display: grid;
+    margin-top: var(--space-8);
+    border-top: 1px solid var(--border-on-dark);
+    padding-top: var(--space-6);
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-7);
+  }
+
+  .status-lines div {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: baseline;
+    gap: var(--space-4);
+  }
+
+  .status-lines :global(.status-label) {
+    color: var(--text-muted-on-dark);
+  }
+
+  .recall-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(24rem, 1.2fr);
+    align-items: center;
+    gap: clamp(var(--space-8), 8vw, 8rem);
+  }
+
+  .lead {
+    margin: var(--space-5) 0 0;
+    color: var(--text-secondary);
+    font-size: var(--text-body-large);
+  }
+
+  .recall-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-surface);
+    padding: clamp(var(--space-6), 4vw, var(--space-9));
+    background: var(--surface);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .returning-word {
+    margin: 0;
+    font-family: var(--font-editorial);
+    font-size: clamp(2.2rem, 5vw, 4rem);
+  }
+
+  .recall-question {
+    margin: var(--space-2) 0 var(--space-6);
+    color: var(--text-secondary);
+  }
+
+  .answer-list,
+  .static-options {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .answer-list button,
+  .static-options button {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+    padding: var(--space-4);
+    color: var(--text-primary);
+    background: transparent;
+    cursor: default;
+    text-align: left;
+  }
+
+  .answer-list button:first-child {
+    border-color: var(--border-strong);
+    background: var(--surface-subtle);
+  }
+
+  .recall-reveal {
+    display: grid;
+    margin-top: var(--space-12);
+    border-top: 1px solid var(--border);
+    padding-top: var(--space-9);
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(var(--space-8), 8vw, 8rem);
+  }
+
+  .recall-reveal .editorial,
+  .learning-close .editorial {
+    margin: 0;
+    font-size: clamp(1.9rem, 3.4vw, 3rem);
+    line-height: 1.2;
+  }
+
+  .question-list {
+    margin: var(--space-12) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .question-list li {
+    display: grid;
+    border-top: 1px solid var(--border-strong);
+    padding-block: var(--space-6);
+    grid-template-columns: 0.35fr 0.9fr 1fr;
+    gap: var(--space-5);
+  }
+
+  .question-list li > span {
+    color: var(--text-tertiary);
+    font-size: var(--text-label);
+  }
+
+  .question-list li > div {
+    display: contents;
+  }
+
+  .question-list h3,
+  .question-list p {
+    margin: 0;
+  }
+
+  .question-list h3 {
+    font-size: 1.12rem;
+    font-weight: 580;
+  }
+
+  .question-list p {
+    color: var(--text-secondary);
+  }
+
+  .learning-close {
+    display: grid;
+    margin-top: var(--space-10);
+    grid-template-columns: 2fr 1fr;
+    align-items: end;
+    gap: var(--space-8);
+  }
+
+  .learning-close :global(.button) {
+    justify-self: end;
+  }
+
+  .state-grid {
+    display: grid;
+    margin-top: var(--space-12);
+    border-block: 1px solid var(--border);
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .state-group {
+    padding: var(--space-7);
+  }
+
+  .state-group + .state-group {
+    border-left: 1px solid var(--border);
+  }
+
+  .state-group ul {
+    display: grid;
+    gap: var(--space-3);
+    margin: var(--space-6) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .state-group li {
+    color: var(--text-secondary);
+    font-size: var(--text-small);
+  }
+
+  .state-group--exploring {
+    opacity: 0.72;
+  }
+
+  .exploring-note,
+  .trust-note {
+    max-width: 48rem;
+    color: var(--text-tertiary);
+    font-size: var(--text-small);
+  }
+
+  .exploring-note {
+    margin: var(--space-5) 0 0 auto;
+  }
+
+  .principle {
+    display: grid;
+    max-width: 25ch;
+    margin: var(--space-12) 0 var(--space-6);
+    font-size: clamp(2rem, 4.5vw, 4.5rem);
+    line-height: 1.1;
+  }
+
+  .principle span:not(:first-child) {
+    color: var(--text-tertiary);
+  }
+
+  .trust-note {
+    margin: 0;
+  }
+
+  .audience-intro {
+    display: grid;
+    grid-template-columns: 0.35fr 1fr 1fr;
+    gap: var(--space-6);
+  }
+
+  .audience-intro .eyebrow {
+    margin-top: var(--space-1);
+  }
+
+  .audience-intro h2 {
+    grid-column: 2 / 3;
+  }
+
+  .audience-intro > p:last-child {
+    grid-column: 3;
+    grid-row: 2;
+    margin: var(--space-4) 0 0;
+    color: var(--text-muted-on-dark);
+  }
+
+  .static-questionnaire {
+    margin-top: var(--space-12);
+    border-top: 1px solid var(--border-on-dark);
+  }
+
+  .question-block {
+    display: grid;
+    border-bottom: 1px solid var(--border-on-dark);
+    padding-block: var(--space-8);
+    grid-template-columns: 0.35fr 0.8fr 1.2fr;
+    gap: var(--space-6);
+  }
+
+  .question-block h3 {
+    margin: 0;
+    color: var(--text-on-dark);
+    font-size: 1.2rem;
+    font-weight: 560;
+  }
+
+  .question-number {
+    color: var(--accent-on-dark);
+  }
+
+  .static-options {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .static-options button {
+    border-color: var(--border-on-dark);
+    color: var(--text-muted-on-dark);
+  }
+
+  .static-options--compact {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .question-block--muted {
+    opacity: 0.66;
+  }
+
+  .path-grid {
+    display: grid;
+    margin-top: var(--space-12);
+    border-top: 1px solid var(--border);
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .path {
+    min-height: 20rem;
+    border-bottom: 1px solid var(--border);
+    padding: var(--space-7);
+  }
+
+  .path:nth-child(odd) {
+    border-right: 1px solid var(--border);
+  }
+
+  .path-index {
+    color: var(--text-tertiary);
+  }
+
+  .path h3 {
+    margin: var(--space-10) 0 var(--space-4);
+    font-size: 1.5rem;
+    font-weight: 580;
+    letter-spacing: -0.025em;
+  }
+
+  .path > p:not(.path-index) {
+    max-width: 32rem;
+    margin: 0;
+    color: var(--text-secondary);
+  }
+
+  .path-cta {
+    display: inline-block;
+    margin-top: var(--space-7);
+    font-size: var(--text-small);
+    font-weight: 620;
+  }
+
+  .trust-heading {
+    margin-bottom: var(--space-7);
+  }
+
+  .trust-grid {
+    display: grid;
+    border-block: 1px solid var(--border-strong);
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .trust-grid article {
+    padding: var(--space-7);
+  }
+
+  .trust-grid article + article {
+    border-left: 1px solid var(--border-strong);
+  }
+
+  .trust-grid h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 580;
+  }
+
+  .trust-grid p {
+    margin: var(--space-4) 0 0;
+    color: var(--text-secondary);
+    font-size: var(--text-small);
+  }
+
+  .trust-grid a,
+  .trust-links a {
+    display: inline-block;
+    margin-top: var(--space-6);
+    color: var(--text-primary);
+    font-size: var(--text-small);
+    font-weight: 620;
+    text-decoration: none;
+  }
+
+  .trust-links {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-7);
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 58rem) {
+    .hero-grid,
+    .exposure-grid,
+    .meet-intro,
+    .recall-grid,
+    .recall-reveal,
+    .learning-intro,
+    .vision-intro,
+    .participate-intro {
+      grid-template-columns: 1fr;
+      gap: var(--space-8);
+    }
+
+    .hero-grid {
+      min-height: auto;
+    }
+
+    .hero-copy h1 {
+      max-width: 15ch;
+    }
+
+    .hero-visual {
+      width: min(100%, 42rem);
+    }
+
+    .steps {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .steps li:nth-child(3),
+    .steps li:nth-child(4) {
+      border-top: 1px solid var(--border-on-dark);
+    }
+
+    .learning-close {
+      grid-template-columns: 1fr;
+    }
+
+    .learning-close :global(.button) {
+      justify-self: start;
+    }
+
+    .audience-intro {
+      grid-template-columns: auto 1fr;
+    }
+
+    .audience-intro h2 {
+      grid-column: 2;
+    }
+
+    .audience-intro > p:last-child {
+      grid-column: 2;
+      grid-row: auto;
+    }
+
+    .question-block {
+      grid-template-columns: 0.25fr 0.75fr 1.3fr;
+    }
+
+    .trust-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .trust-grid article + article {
+      border-top: 1px solid var(--border-strong);
+      border-left: 0;
+    }
+  }
+
+  @media (max-width: 42rem) {
+    .split-heading {
+      grid-template-columns: auto 1fr;
+      gap: var(--space-5);
+    }
+
+    .word {
+      overflow-wrap: anywhere;
+    }
+
+    .steps,
+    .status-lines,
+    .state-grid,
+    .path-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .steps li,
+    .steps li:nth-child(3),
+    .steps li:nth-child(4) {
+      min-height: auto;
+      border-top: 1px solid var(--border-on-dark);
+      border-left: 0;
+      padding: var(--space-6) 0;
+    }
+
+    .status-lines div {
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+    }
+
+    .state-group {
+      padding-inline: 0;
+    }
+
+    .state-group + .state-group {
+      border-top: 1px solid var(--border);
+      border-left: 0;
+    }
+
+    .audience-intro {
+      grid-template-columns: 1fr;
+    }
+
+    .audience-intro h2,
+    .audience-intro > p:last-child {
+      grid-column: 1;
+    }
+
+    .question-block {
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+
+    .static-options,
+    .static-options--compact {
+      grid-template-columns: 1fr;
+    }
+
+    .path {
+      min-height: auto;
+      padding-inline: 0;
+    }
+
+    .path:nth-child(odd) {
+      border-right: 0;
+    }
+
+    .trust-grid article {
+      padding-inline: 0;
+    }
+
+    .trust-links {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 0;
+    }
+  }
+</style>

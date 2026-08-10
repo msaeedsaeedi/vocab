@@ -4,14 +4,20 @@
   --background: #f6f4ef;
   --surface: #fdfcf9;
   --surface-subtle: #efede7;
+  --surface-dark: #202521;
+  --surface-dark-raised: #292f2a;
   --text-primary: #20221f;
   --text-secondary: #555a53;
   --text-tertiary: #767b73;
   --text-on-accent: #fbfaf7;
+  --text-on-dark: #f3f1eb;
+  --text-muted-on-dark: #b6bbb3;
   --border: #deddd6;
   --border-strong: #c8c8bf;
+  --border-on-dark: #424941;
   --accent: #385d50;
   --accent-hover: #29493f;
+  --accent-on-dark: #9fc6b6;
   --success: #587d5c;
   --muted: #a3a79f;
 
@@ -47,6 +53,7 @@
   --radius-control: 0.45rem;
   --radius-surface: 0.75rem;
   --shadow-soft: 0 1.25rem 3rem rgb(25 28 24 / 0.08);
+  --shadow-product: 0 2.5rem 6rem rgb(18 23 19 / 0.2);
 }
 
 *,

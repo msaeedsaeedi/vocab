@@ -1,0 +1,58 @@
+---
+interface Props {
+  label: string;
+  ratio?: "landscape" | "wide" | "square";
+  dark?: boolean;
+}
+
+const { label, ratio = "landscape", dark = false } = Astro.props as Props;
+---
+
+<div class:list={["placeholder", `placeholder--${ratio}`, { "placeholder--dark": dark }]}>
+  <span>{label}</span>
+</div>
+
+<style>
+  .placeholder {
+    display: grid;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    place-items: center;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-surface);
+    color: var(--text-tertiary);
+    background:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px),
+      var(--surface);
+    background-size: 3rem 3rem;
+  }
+
+  .placeholder--wide {
+    aspect-ratio: 16 / 9;
+  }
+
+  .placeholder--square {
+    aspect-ratio: 1;
+  }
+
+  .placeholder--dark {
+    border-color: var(--border-on-dark);
+    color: var(--text-muted-on-dark);
+    background:
+      linear-gradient(var(--border-on-dark) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border-on-dark) 1px, transparent 1px),
+      var(--surface-dark-raised);
+    background-size: 3rem 3rem;
+  }
+
+  span {
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid currentColor;
+    border-radius: var(--radius-control);
+    font-size: var(--text-label);
+    font-weight: 650;
+    letter-spacing: 0.08em;
+    text-align: center;
+  }
+</style>

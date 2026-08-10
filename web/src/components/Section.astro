@@ -1,0 +1,41 @@
+---
+import Container from "./Container.astro";
+
+interface Props {
+  id?: string;
+  tone?: "default" | "subtle" | "dark";
+  class?: string;
+  labelledby?: string;
+}
+
+const {
+  id,
+  tone = "default",
+  class: className,
+  labelledby,
+} = Astro.props as Props;
+---
+
+<section
+  id={id}
+  class:list={["section", `section--${tone}`, className]}
+  aria-labelledby={labelledby}
+>
+  <Container><slot /></Container>
+</section>
+
+<style>
+  .section {
+    padding-block: var(--space-section);
+  }
+
+  .section--subtle {
+    border-block: 1px solid var(--border);
+    background: var(--surface-subtle);
+  }
+
+  .section--dark {
+    color: var(--text-on-dark);
+    background: var(--surface-dark);
+  }
+</style>

@@ -5,11 +5,6 @@ export type PageShellContent = {
 };
 
 export const pageShells = {
-  home: {
-    title: "Learn words without making time for another learning app.",
-    intro:
-      "VOCAB explores a different kind of language learning — one that fits into the routines you already have, bringing exposure and recall into your day without asking you to build another study habit.",
-  },
   product: {
     eyebrow: "Product",
     title: "Language learning that works around your routine.",
