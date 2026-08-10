@@ -3,3 +3,6 @@ dist/
 .astro/
 .bun-install/
 .bun-tmp/
+.env
+.env.*
+!.env.example

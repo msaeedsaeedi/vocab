@@ -4,6 +4,7 @@ import "@fontsource-variable/fraunces";
 import "../styles/global.css";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
+import SiteAnalytics from "../components/analytics/SiteAnalytics";
 import { site } from "../data/site";
 
 type Props = {
@@ -33,5 +34,6 @@ const documentTitle = title === site.defaultTitle ? title : `${title} — ${site
       <slot />
       <Footer />
     </div>
+    <SiteAnalytics client:load />
   </body>
 </html>

@@ -86,6 +86,10 @@
   white-space: nowrap;
 }
 
+.formPanel {
+  margin-top: var(--space-6);
+}
+
 @keyframes reveal-action {
   from {
     opacity: 0;

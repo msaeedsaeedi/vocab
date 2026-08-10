@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { homeContent } from "../../../data/home";
+import { track } from "../../../lib/analytics";
 import styles from "./RecallDemo.module.css";
 
 type RecallResult = "correct" | "incorrect" | "unsure";
@@ -19,6 +20,7 @@ const resultForAnswer = (index: number): RecallResult => {
 export default function RecallDemo() {
   const content = homeContent.recall;
   const cardRef = useRef<HTMLDivElement>(null);
+  const completed = useRef(false);
   const [hasReturned, setHasReturned] = useState(false);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
 
@@ -36,6 +38,7 @@ export default function RecallDemo() {
       }
 
       setHasReturned(true);
+      track("interaction_started", { interaction: "recall_demo" });
     };
 
     if (!("IntersectionObserver" in window)) {
@@ -60,6 +63,17 @@ export default function RecallDemo() {
   const result =
     selectedAnswer === null ? null : resultForAnswer(selectedAnswer);
 
+  const selectAnswer = (index: number) => {
+    setSelectedAnswer(index);
+    if (!completed.current) {
+      completed.current = true;
+      track("interaction_completed", {
+        interaction: "recall_demo",
+        result: resultForAnswer(index),
+      });
+    }
+  };
+
   return (
     <div className={styles.root}>
       <div
@@ -82,7 +96,7 @@ export default function RecallDemo() {
                 aria-pressed={isSelected}
                 data-selected={isSelected}
                 data-result={answerResult}
-                onClick={() => setSelectedAnswer(index)}
+                onClick={() => selectAnswer(index)}
               >
                 {answer}
               </button>

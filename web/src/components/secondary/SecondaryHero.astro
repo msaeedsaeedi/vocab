@@ -18,7 +18,7 @@ interface Props {
 const { label, title, body, question, note, cta, href, external, status } = Astro.props as Props;
 ---
 
-<header class="secondary-hero">
+<header class="secondary-hero" data-analytics-section="hero">
   <Container>
     <p class="secondary-orientation">{site.orientation}</p>
     <div class="secondary-hero__grid">

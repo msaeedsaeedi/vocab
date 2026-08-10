@@ -79,7 +79,7 @@ export const getHeaderAction = (pathname: string): HeaderAction => {
   }
 
   if (pathname.startsWith("/partners")) {
-    return { label: "Start a conversation", href: "/contact" };
+    return { label: "Start a conversation", href: "#partner-form" };
   }
 
   return { label: "Try the alpha", href: "/participate" };

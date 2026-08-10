@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { homeContent, type ParticipationPath } from "../../../data/home";
+import IntentForm from "../../forms/IntentForm";
+import { track } from "../../../lib/analytics";
 import styles from "./ParticipationChoice.module.css";
 
 export default function ParticipationChoice() {
@@ -8,7 +10,9 @@ export default function ParticipationChoice() {
   const selected = paths.find((path) => path.id === selectedId);
 
   const selectPath = (id: ParticipationPath["id"]) => {
+    if (id === selectedId) return;
     setSelectedId(id);
+    track("participation_intent", { type: id });
   };
 
   return (
@@ -30,8 +34,8 @@ export default function ParticipationChoice() {
         ))}
       </div>
 
-      <div className={selected ? styles.action : styles.status} aria-live="polite">
-        {selected && (
+      {selected?.id === "contribute" ? (
+        <div className={styles.action} aria-live="polite">
           <>
             <p>{selected.title}</p>
             <a
@@ -42,8 +46,14 @@ export default function ParticipationChoice() {
               {selected.cta}
             </a>
           </>
-        )}
-      </div>
+        </div>
+      ) : selected ? (
+        <div className={styles.formPanel}>
+          <IntentForm intent={selected.id} title={selected.title} submitLabel={selected.cta} />
+        </div>
+      ) : (
+        <div className={styles.status} aria-live="polite" />
+      )}
     </div>
   );
 }

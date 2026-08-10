@@ -17,6 +17,7 @@ const headingId = id ? `${id}-title` : undefined;
   id={id}
   class:list={["editorial-section", `editorial-section--${tone}`, { "editorial-section--narrow": narrow }]}
   aria-labelledby={heading ? headingId : undefined}
+  data-analytics-section={id}
 >
   <Container>
     {(eyebrow || heading) && (

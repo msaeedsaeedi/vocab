@@ -1,7 +1,7 @@
 ---
 import "../styles/secondary.css";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Button from "../components/Button.astro";
+import IntentForm from "../components/forms/IntentForm";
 import EditorialSection from "../components/secondary/EditorialSection.astro";
 import ItemGrid from "../components/secondary/ItemGrid.astro";
 import SecondaryHero from "../components/secondary/SecondaryHero.astro";
@@ -11,7 +11,7 @@ import { partnersContent as content } from "../data/partners";
 
 <BaseLayout title="Partners">
   <main id="main-content">
-    <SecondaryHero label="Partners" title={content.hero.heading} body={content.hero.body} note={content.hero.note} cta={content.hero.cta} href="/contact">
+    <SecondaryHero label="Partners" title={content.hero.heading} body={content.hero.body} note={content.hero.note} cta={content.hero.cta} href="#partner-form">
       <div class="secondary-links"><a href="/research">Research →</a></div>
     </SecondaryHero>
 
@@ -34,7 +34,7 @@ import { partnersContent as content } from "../data/partners";
           <article>
             <span>0{index + 1}</span>
             <div><h3>{item.title}</h3><p>{item.body}</p></div>
-            <a href={index === 2 ? "/open-source" : "/contact"}>{item.cta}</a>
+            <a href={index === 2 ? "/open-source" : "#partner-form"}>{item.cta}</a>
           </article>
         ))}
       </div>
@@ -48,14 +48,17 @@ import { partnersContent as content } from "../data/partners";
       <div class="secondary-prose"><p>{content.openCore.body}</p></div>
     </EditorialSection>
 
-    <EditorialSection id="contact" heading={content.contact.heading} eyebrow="Start a conversation">
-      <div class="secondary-split"><div class="secondary-prose"><p>{content.contact.body}</p><p>{content.contact.noPitchDeck}</p></div><div><Button href="/contact">{content.contact.cta}</Button><div class="secondary-links"><a href="/research">Research →</a><a href="/product">Product →</a><a href="/open-source">Open Source →</a></div></div></div>
+    <EditorialSection id="partner-form" heading={content.contact.heading} eyebrow="Start a conversation">
+      <div class="secondary-prose"><p>{content.contact.body}</p><p>{content.contact.noPitchDeck}</p></div>
+      <div class="partner-form"><IntentForm client:visible intent="partner" title={content.contact.heading} submitLabel={content.contact.cta} /></div>
+      <div class="secondary-links"><a href="/research">Research →</a><a href="/product">Product →</a><a href="/open-source">Open Source →</a></div>
     </EditorialSection>
   </main>
 </BaseLayout>
 
 <style>
   .note-end { max-width: 50rem; margin: var(--space-6) 0 0 auto; }
+  .partner-form { max-width: 52rem; margin-top: var(--space-8); }
   .collaboration-list { border-top: 1px solid var(--border); }
   .collaboration-list article { display: grid; border-bottom: 1px solid var(--border); padding-block: var(--space-7); grid-template-columns: 0.2fr 1.6fr 0.55fr; gap: var(--space-6); align-items: start; }
   .collaboration-list article > span { color: var(--text-tertiary); font-size: var(--text-label); }
