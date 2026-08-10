@@ -28,9 +28,9 @@ export type ParticipationPath = {
 export const homeContent = {
   hero: {
     headline: "Learn words without making time for another learning app.",
-    body: "VOCAB explores a different kind of language learning — one that fits into the routines you already have, bringing exposure and recall into your day without asking you to build another study habit.",
+    body: "Vocabulary enters your routine, returns when it matters, and adapts to how you actually learn.",
     primaryCta: "See how it works",
-    status: "Research-stage · Open-source core · English first, multilingual by design",
+    status: "Research-stage · Open-source core · English first",
   },
   exposure: {
     heading: "You see more words than you keep.",
@@ -38,35 +38,32 @@ export const homeContent = {
     definition: "very careful and precise",
     example: "Her meticulous notes made the review easy.",
     body: [
-      "You understand words all day — while reading, working, studying, browsing, and talking.",
-      "But understanding a word once is not the same as being able to bring it back later.",
+      "Words pass through your day—reading, working, browsing.",
+      "Understanding one in the moment is not the same as retrieving it later.",
     ],
   },
   meetVocab: {
     heading: "Language learning that stays out of the way.",
     body: [
-      "VOCAB lives in the background of your computer, introducing vocabulary through the environment you're already using.",
-      "You move on. Previously encountered words return later, without a lesson remaining open.",
+      "VOCAB runs in the background, introducing vocabulary through your existing environment.",
     ],
     steps: [
       {
         title: "A word appears.",
-        body: "Vocabulary enters the environment without requiring a study session.",
+        body: "Without starting a lesson.",
       },
       {
         title: "You carry on.",
-        body: "No lesson remains open. You keep doing what you were already doing.",
+        body: "No app to keep open.",
       },
-      { title: "It comes back.", body: "Later, VOCAB attempts recall." },
+      { title: "It comes back.", body: "VOCAB attempts recall later." },
       {
         title: "What happens next can change.",
-        body: "Your feedback helps influence pacing, spacing, how much vocabulary appears, and when previously encountered words should return.",
+        body: "Your feedback shapes what comes next.",
       },
     ],
-    current:
-      "Background exposure · Recall prompts · Learner feedback · Adaptive pacing",
-    researching:
-      "Recall timing · Exposure signals · Lower-interruption feedback · Personalization",
+    current: "Desktop exposure · Recall prompts · Adaptive pacing",
+    researching: "Recall timing · Exposure certainty · Quieter feedback",
   },
   recall: {
     heading: "Do you remember this one?",
@@ -78,56 +75,39 @@ export const homeContent = {
       "Difficult to understand",
       "I don't remember",
     ],
-    revealHeading: "That's the gap VOCAB is interested in.",
+    revealHeading: "That's the gap VOCAB explores.",
     revealBody: [
       "Seeing a word is exposure.",
-      "Being able to retrieve it later is different.",
-      "What should happen between those two moments is where things become interesting.",
+      "Retrieving it later is different.",
+      "Between those two moments, something interesting happens.",
     ],
   },
   learning: {
     heading: "The simple loop hides difficult questions.",
-    lead: [
-      "Bringing a word back is easy.",
-      "Knowing when, how, and whether it should return is harder.",
-    ],
+    lead: ["Bringing a word back is easy. Knowing when is harder."],
     questions: [
       {
         question: "Did you actually notice it?",
-        answer: "A word can be visible without ever really entering your attention.",
+        answer: "A word can be visible without entering your attention.",
       },
       {
         question: "When should it return?",
         answer:
-          "Too soon may tell us very little. Too late may miss the useful moment entirely.",
+          "Too soon tells us little. Too late misses the useful moment.",
       },
       {
-        question: "How do we ask without becoming annoying?",
+        question: "What does a response tell us?",
         answer:
-          "Notifications can help, but they are easy to miss and easy to overuse.",
-      },
-      {
-        question: "What does silence mean?",
-        answer:
-          "Ignoring a prompt does not necessarily mean you forgot. You might simply be busy.",
-      },
-      {
-        question: "When is a word learned?",
-        answer:
-          "Recognizing a word is different from recalling it. Recalling it is different from using it precisely.",
+          "A missed prompt might mean forgetting—or being busy. These are different signals.",
       },
     ] satisfies ResearchQuestion[],
-    close: [
-      "The goal isn't to make VOCAB appear more often.",
-      "It's to find the least attention needed for meaningful learning.",
-    ],
+    close: ["The goal: less attention, more learning."],
     link: "Explore the research →",
   },
   vision: {
     heading: "Today, vocabulary. The larger question is language.",
     body: [
-      "VOCAB starts with English vocabulary.",
-      "The broader idea is whether a learning system can understand enough about language, previous learning, context, and time to decide what is worth bringing back.",
+      "VOCAB starts with English vocabulary. The broader question is whether a system can learn what's worth bringing back.",
     ],
     groups: [
       {
@@ -136,8 +116,7 @@ export const homeContent = {
           "English-first vocabulary",
           "Desktop exposure",
           "Recall prompts",
-          "Feedback-driven pacing",
-          "Returning previously encountered words",
+          "Feedback-driven returns",
         ],
       },
       {
@@ -146,110 +125,101 @@ export const homeContent = {
           "Better recall timing",
           "Exposure certainty",
           "Less dependence on notifications",
-          "Individual pacing",
-          "Better understanding of familiarity",
         ],
       },
       {
         status: "Exploring",
         items: [
           "Multilingual learning",
-          "Richer relationships between words, meanings, usage, and context",
-          "Deeper learner modeling",
+          "Richer word relationships",
           "Learning beyond isolated vocabulary",
         ],
       },
     ] satisfies StatusGroup[],
     exploringNote:
-      "Voice, pronunciation, scenarios, and active practice are exploratory directions, not promises.",
-    principle: [
-      "More intelligence should mean less work managing your learning.",
-      "Not another dashboard to maintain.",
-      "Not another system to remember to open.",
-    ],
+      "Voice, pronunciation, and active practice are directions—not promises.",
+    principle: ["More intelligence should mean less work.", "Not another dashboard."],
     trustNote:
-      "The core direction is local-first and private, with connected services such as sync treated separately where they are useful.",
+      "Local-first and private. Connected services where genuinely useful.",
   },
   audience: {
-    heading: "Which feels closest to your experience?",
+    heading: "Which feels closest to you?",
     options: [
-      "I recognize words but struggle to use them precisely.",
-      "I understand words while reading but can't recall them later.",
-      "I keep forgetting vocabulary I've already encountered.",
-      "I'd like to improve my language, but regular study rarely fits my day.",
-      "I already have a system that works for me.",
+      "I recognize words but can't use them precisely.",
+      "I understand while reading but forget later.",
+      "I keep forgetting vocabulary I've seen before.",
+      "I want to improve, but study doesn't fit my day.",
+      "I already have a system that works.",
     ],
     followupQuestion: "How do you usually learn new words?",
     followupOptions: [
       "Reading or content",
-      "Language-learning apps",
+      "Apps",
       "Flashcards",
       "Classes or tutoring",
       "Work or study",
-      "I don't actively study vocabulary",
+      "I don't actively study",
     ],
     fitQuestion: "Could something like VOCAB fit into your routine?",
     fitOptions: [
-      "Yes — I'd try it.",
-      "Possibly — I'd want more control.",
-      "Possibly — I'd need evidence that it works.",
+      "Yes—I'd try it.",
+      "Possibly—I'd want control.",
+      "Possibly—I'd need evidence.",
       "Probably not.",
     ],
     controlFollowup: {
-      question: "What would you want more control over?",
+      question: "Control over what?",
       options: [
-        "When VOCAB appears",
+        "When it appears",
         "How often",
         "Which words",
-        "How recall happens",
+        "How recall works",
         "Data and privacy",
         "All of the above",
-        "Something else",
       ],
     },
     evidenceFollowup: {
-      question: "What evidence would matter most to you?",
+      question: "What evidence matters most?",
       options: [
         "Better retention",
         "Better recall",
-        "Useful vocabulary selection",
-        "Less study time",
-        "Long-term improvement",
+        "Useful word selection",
+        "Less time",
+        "Long-term results",
       ],
     },
-    microcopy:
-      "Your answers help us understand the problem we're building around. You don't need to provide your email.",
+    microcopy: "No email collected. Your answers stay anonymous.",
   },
   participate: {
     heading: "Want to take part?",
-    body: "VOCAB is early enough that real users can still influence what it becomes.",
+    body: "Real users can still shape what this becomes.",
     paths: [
       {
         id: "alpha",
         title: "Try the alpha",
-        body: "Use an unfinished version and help us learn what works, what interrupts, and what should change.",
-        cta: "I'm interested in the alpha →",
+        body: "Use an unfinished version. Tell us what works, what interrupts, what should change.",
+        cta: "Try the alpha →",
         href: "/participate",
       },
       {
         id: "research",
         title: "Take part in research",
-        body: "Help us understand how people learn, forget, recall, and use language.",
+        body: "Help us understand how people learn, forget, and use language.",
         cta: "Join the research →",
         href: "/participate",
       },
       {
         id: "discussion",
         title: "Discuss the product",
-        body: "Have a useful perspective as a learner, educator, parent, researcher, or product builder?",
+        body: "Have a perspective as a learner, educator, or researcher?",
         cta: "Start a discussion →",
         href: "/participate",
       },
       {
         id: "contribute",
         title: "Contribute",
-        body: "VOCAB's core is open source. Inspect it, challenge it, report issues, or help build it.",
-        cta: "Explore the open-source project →",
+        body: "Open source. Inspect it, challenge it, help build it.",
+        cta: "View on GitHub →",
         href: "https://github.com/msaeedsaeedi/vocab",
         external: true,
       },
@@ -259,18 +229,18 @@ export const homeContent = {
     items: [
       {
         heading: "Built in the open.",
-        body: "VOCAB's core is open source so its learning mechanics can be inspected, challenged, and improved.",
+        body: "Inspect the learning mechanics. Challenge assumptions.",
         cta: "View on GitHub →",
         href: "https://github.com/msaeedsaeedi/vocab",
         external: true,
       },
       {
         heading: "Still being figured out.",
-        body: "VOCAB is a research-stage product. Some parts work today; others are still being tested.",
+        body: "Research-stage. Some parts work; others are being tested.",
       },
       {
-        heading: "Learning shouldn't require unnecessary surveillance.",
-        body: "Data collection should remain deliberate, understandable, and proportional to what the learning loop needs.",
+        heading: "No unnecessary surveillance.",
+        body: "Data collection remains deliberate and proportional.",
       },
     ] satisfies TrustItem[],
     links: [
