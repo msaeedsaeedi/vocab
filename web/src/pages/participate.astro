@@ -1,11 +1,56 @@
 ---
-import PageShell from "../components/PageShell.astro";
-import { pageShells } from "../data/pages";
+import "../styles/secondary.css";
 import BaseLayout from "../layouts/BaseLayout.astro";
-
-const page = pageShells.participate;
+import Button from "../components/Button.astro";
+import EditorialSection from "../components/secondary/EditorialSection.astro";
+import ParticipatePaths from "../components/secondary/ParticipatePaths";
+import SecondaryHero from "../components/secondary/SecondaryHero.astro";
+import { participateContent as content } from "../data/participate";
 ---
 
 <BaseLayout title="Participate">
-  <PageShell {...page} />
+  <main id="main-content">
+    <SecondaryHero label="Participate" title={content.hero.heading} body={content.hero.body} />
+
+    <EditorialSection id="paths" heading="Choose how you want to take part." eyebrow="Choose a path" tone="subtle">
+      <ParticipatePaths client:visible />
+    </EditorialSection>
+
+    <EditorialSection id="participation-context" heading="What happens when you choose a path?" eyebrow="Your intent">
+      <div class="secondary-split"><div class="secondary-prose"><p>{content.context.body}</p></div><p class="secondary-quote">{content.context.noWaitlist}</p></div>
+    </EditorialSection>
+
+    <EditorialSection id="unsure" heading="Not sure where you fit?" eyebrow="Start nearby" tone="subtle">
+      <div class="secondary-prose"><p>{content.unsure.body}</p></div>
+      <div class="secondary-links">{content.unsure.links.map((link) => <a href="#paths">{link}</a>)}</div>
+    </EditorialSection>
+
+    <EditorialSection id="parents" heading="A note for parents and educators" eyebrow="Younger learners">
+      <div class="secondary-split"><div class="secondary-prose"><p>{content.parents.body}</p></div><div><Button href="/contact" variant="secondary">{content.parents.cta}</Button></div></div>
+    </EditorialSection>
+
+    <EditorialSection id="expectations" heading="What we ask from participants" eyebrow="Useful feedback" tone="dark">
+      <p class="secondary-lead">{content.expectations.lead}</p>
+      <ul class="expectation-list">{content.expectations.items.map((item, index) => <li><span>0{index + 1}</span>{item}</li>)}</ul>
+      <p class="secondary-quote expectation-close">{content.expectations.close}</p>
+    </EditorialSection>
+
+    <EditorialSection id="ready" heading="Ready?" eyebrow="Choose your next step" tone="subtle">
+      <div class="ready-grid">{content.ready.map((item, index) => <article><span>0{index + 1}</span><h3>{item.title}</h3><a href={index === 2 ? "https://github.com/msaeedsaeedi/vocab" : "#paths"}>{item.cta}</a></article>)}</div>
+    </EditorialSection>
+  </main>
 </BaseLayout>
+
+<style>
+  .expectation-list { display: grid; margin: 0; padding: 0; grid-template-columns: repeat(2, 1fr); list-style: none; }
+  .expectation-list li { display: grid; border-top: 1px solid var(--border-on-dark); padding: var(--space-5); grid-template-columns: 0.25fr 1fr; color: var(--text-on-dark); }
+  .expectation-list span { color: var(--text-muted-on-dark); font-size: var(--text-label); }
+  .expectation-close { margin-top: var(--space-10); }
+  .ready-grid { display: grid; border-top: 1px solid var(--border); grid-template-columns: repeat(3, 1fr); }
+  .ready-grid article { min-height: 14rem; border-bottom: 1px solid var(--border); padding: var(--space-6); }
+  .ready-grid article + article { border-left: 1px solid var(--border); }
+  .ready-grid span { color: var(--text-tertiary); font-size: var(--text-label); }
+  .ready-grid h3 { margin: var(--space-7) 0 var(--space-5); font-size: 1.2rem; font-weight: 580; }
+  .ready-grid a { color: var(--text-primary); font-size: var(--text-small); font-weight: 620; text-decoration: none; }
+  @media (max-width: 42rem) { .expectation-list, .ready-grid { grid-template-columns: 1fr; } .expectation-list li { padding-inline: 0; } .ready-grid article { min-height: auto; padding-inline: 0; } .ready-grid article + article { border-left: 0; } }
+</style>

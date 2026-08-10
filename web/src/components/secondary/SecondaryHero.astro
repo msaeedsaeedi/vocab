@@ -1,0 +1,39 @@
+---
+import Button from "../Button.astro";
+import Container from "../Container.astro";
+import { site } from "../../data/site";
+
+interface Props {
+  label: string;
+  title: string;
+  body: string;
+  question?: string;
+  note?: string;
+  cta?: string;
+  href?: string;
+  external?: boolean;
+  status?: string;
+}
+
+const { label, title, body, question, note, cta, href, external, status } = Astro.props as Props;
+---
+
+<header class="secondary-hero">
+  <Container>
+    <p class="secondary-orientation">{site.orientation}</p>
+    <div class="secondary-hero__grid">
+      <div>
+        <p class="secondary-eyebrow">{label}</p>
+        <h1>{title}</h1>
+      </div>
+      <div class="secondary-hero__body">
+        {question && <p class="secondary-hero__question editorial">{question}</p>}
+        <p>{body}</p>
+        {note && <p class="secondary-note">{note}</p>}
+        {cta && href && <Button href={href} external={external}>{cta}</Button>}
+        <slot />
+        {status && <p class="secondary-hero__status">{status}</p>}
+      </div>
+    </div>
+  </Container>
+</header>

@@ -1,0 +1,21 @@
+---
+import StatusLabel from "../StatusLabel.astro";
+
+type Status = "Current" | "Researching" | "Exploring";
+type Group = { status: Status; items: readonly string[] };
+interface Props { groups: readonly Group[]; note?: string; }
+
+const { groups, note } = Astro.props as Props;
+---
+
+<div class="secondary-status">
+  <div class:list={["secondary-status__grid", `secondary-status__grid--${groups.length}`]}>
+    {groups.map((group) => (
+      <section class:list={["secondary-status__group", { "secondary-status__group--exploring": group.status === "Exploring" }]}>
+        <StatusLabel status={group.status} />
+        <ul>{group.items.map((item) => <li>{item}</li>)}</ul>
+      </section>
+    ))}
+  </div>
+  {note && <p class="secondary-note secondary-status__note">{note}</p>}
+</div>

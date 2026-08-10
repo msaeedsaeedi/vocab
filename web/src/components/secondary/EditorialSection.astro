@@ -1,0 +1,30 @@
+---
+import Container from "../Container.astro";
+
+interface Props {
+  id?: string;
+  heading?: string;
+  eyebrow?: string;
+  tone?: "default" | "subtle" | "dark";
+  narrow?: boolean;
+}
+
+const { id, heading, eyebrow, tone = "default", narrow = false } = Astro.props as Props;
+const headingId = id ? `${id}-title` : undefined;
+---
+
+<section
+  id={id}
+  class:list={["editorial-section", `editorial-section--${tone}`, { "editorial-section--narrow": narrow }]}
+  aria-labelledby={heading ? headingId : undefined}
+>
+  <Container>
+    {(eyebrow || heading) && (
+      <header class="editorial-section__heading">
+        {eyebrow && <p class="secondary-eyebrow">{eyebrow}</p>}
+        {heading && <h2 id={headingId}>{heading}</h2>}
+      </header>
+    )}
+    <slot />
+  </Container>
+</section>

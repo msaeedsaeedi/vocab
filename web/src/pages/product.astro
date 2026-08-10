@@ -1,11 +1,95 @@
 ---
-import PageShell from "../components/PageShell.astro";
-import { pageShells } from "../data/pages";
+import "../styles/secondary.css";
 import BaseLayout from "../layouts/BaseLayout.astro";
-
-const page = pageShells.product;
+import Button from "../components/Button.astro";
+import StatusLabel from "../components/StatusLabel.astro";
+import VisualPlaceholder from "../components/VisualPlaceholder.astro";
+import EditorialSection from "../components/secondary/EditorialSection.astro";
+import ItemGrid from "../components/secondary/ItemGrid.astro";
+import SecondaryHero from "../components/secondary/SecondaryHero.astro";
+import StatusColumns from "../components/secondary/StatusColumns.astro";
+import { productContent as content } from "../data/product";
 ---
 
 <BaseLayout title="Product">
-  <PageShell {...page} />
+  <main id="main-content">
+    <SecondaryHero label="Product" title={content.hero.heading} body={content.hero.body} cta={content.hero.cta} href="/participate" status={content.hero.status} />
+
+    <EditorialSection id="after-install" heading={content.afterInstall.heading} eyebrow="Current" tone="subtle">
+      <p class="secondary-lead">{content.afterInstall.lead}</p>
+      <VisualPlaceholder label="[DESKTOP PRODUCT SCENE]" ratio="wide" />
+      <div class="secondary-spacer"><ItemGrid items={content.afterInstall.steps} /></div>
+    </EditorialSection>
+
+    <EditorialSection id="product-loop" heading={content.loop.heading} eyebrow="The current loop" tone="dark">
+      <p class="secondary-quote">{content.loop.loop}</p>
+      <div class="secondary-close"><p>{content.loop.body}</p><VisualPlaceholder label="[EXPOSURE → RECALL LOOP]" ratio="wide" dark /></div>
+    </EditorialSection>
+
+    <EditorialSection id="adapts-today" heading="What VOCAB adapts today" eyebrow="Current">
+      <StatusLabel status="Current" />
+      <div class="secondary-spacer"><ItemGrid items={content.adapts.items} /></div>
+      <p class="secondary-note secondary-note--end">{content.adapts.note}</p>
+    </EditorialSection>
+
+    <EditorialSection id="hard-part" heading={content.hardPart.heading} eyebrow="Researching" tone="subtle">
+      <p class="secondary-lead">{content.hardPart.lead}</p>
+      <StatusLabel status="Researching" />
+      <div class="secondary-spacer"><ItemGrid items={content.hardPart.items} /></div>
+      <div class="secondary-links"><a href="/research">Explore the research →</a></div>
+    </EditorialSection>
+
+    <EditorialSection id="attention" heading={content.attention.heading} eyebrow="Product principle" tone="dark">
+      <div class="secondary-split">
+        <div class="secondary-prose"><p>{content.attention.body}</p></div>
+        <p class="secondary-quote">{content.attention.close}</p>
+      </div>
+    </EditorialSection>
+
+    <EditorialSection id="learner-history" heading={content.history.heading} eyebrow="Continuity">
+      <div class="secondary-split">
+        <div class="secondary-prose"><p>{content.history.body}</p></div>
+        <p class="secondary-note">{content.history.note}</p>
+      </div>
+    </EditorialSection>
+
+    <EditorialSection id="local-first" heading={content.localFirst.heading} eyebrow="Exploring" tone="subtle">
+      <div class="secondary-split">
+        <div class="secondary-prose"><StatusLabel status="Exploring" /><p class="secondary-status-copy">{content.localFirst.body}</p></div>
+        <div><ul class="secondary-pill-list">{content.localFirst.items.map((item) => <li>{item}</li>)}</ul><p class="secondary-note">{content.localFirst.note}</p></div>
+      </div>
+    </EditorialSection>
+
+    <EditorialSection id="english-first" heading={content.englishFirst.heading} eyebrow="Exploring">
+      <div class="secondary-split">
+        <div class="secondary-prose"><StatusLabel status="Exploring" /><p class="secondary-status-copy">{content.englishFirst.body}</p><p>{content.englishFirst.extended}</p></div>
+        <ul class="secondary-pill-list">{content.englishFirst.items.map((item) => <li>{item}</li>)}</ul>
+      </div>
+    </EditorialSection>
+
+    <EditorialSection id="not-becoming" heading="What VOCAB is not trying to become" tone="dark">
+      <div class="secondary-prose"><p>{content.notBecoming.body}</p></div>
+      <ol class="secondary-principles">{content.notBecoming.points.map((point, index) => <li><span>0{index + 1}</span>{point}</li>)}</ol>
+    </EditorialSection>
+
+    <EditorialSection id="product-status" heading="Current / Researching / Exploring" eyebrow="Product status" tone="subtle">
+      <StatusColumns groups={content.status.groups} note={content.status.note} />
+    </EditorialSection>
+
+    <EditorialSection id="try-alpha" heading={content.cta.heading} eyebrow="Participate">
+      <div class="secondary-split">
+        <div class="secondary-prose"><p>{content.cta.body}</p></div>
+        <div><Button href="/participate">{content.cta.cta}</Button><div class="secondary-links"><a href="/participate">Take part in research →</a><a href="/open-source">Explore the open-source project →</a></div></div>
+      </div>
+    </EditorialSection>
+  </main>
 </BaseLayout>
+
+<style>
+  .secondary-spacer { margin-top: var(--space-8); }
+  .secondary-note--end { max-width: 48rem; margin: var(--space-6) 0 0 auto; }
+  .secondary-status-copy { margin-top: var(--space-5) !important; }
+  .secondary-principles { display: grid; margin: var(--space-10) 0 0; padding: 0; list-style: none; }
+  .secondary-principles li { display: grid; border-top: 1px solid var(--border-on-dark); padding-block: var(--space-5); grid-template-columns: 0.25fr 1fr; color: var(--text-on-dark); }
+  .secondary-principles span { color: var(--text-muted-on-dark); font-size: var(--text-label); }
+</style>

@@ -1,11 +1,63 @@
 ---
-import PageShell from "../components/PageShell.astro";
-import { pageShells } from "../data/pages";
+import "../styles/secondary.css";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/Button.astro";
+import StatusLabel from "../components/StatusLabel.astro";
+import VisualPlaceholder from "../components/VisualPlaceholder.astro";
+import EditorialSection from "../components/secondary/EditorialSection.astro";
+import ItemGrid from "../components/secondary/ItemGrid.astro";
+import SecondaryHero from "../components/secondary/SecondaryHero.astro";
+import StatusColumns from "../components/secondary/StatusColumns.astro";
+import { openSourceContent as content } from "../data/open-source";
 
-const page = pageShells.openSource;
+const github = "https://github.com/msaeedsaeedi/vocab";
 ---
 
 <BaseLayout title="Open Source">
-  <PageShell {...page} />
+  <main id="main-content">
+    <SecondaryHero label="Open Source" title={content.hero.heading} body={content.hero.body} cta={content.hero.cta} href={github} external />
+
+    <EditorialSection id="why-open" heading="Why open source matters here" eyebrow="Inspectable learning" tone="subtle">
+      <div class="secondary-split"><div class="secondary-prose"><p>{content.why.body}</p></div><p class="secondary-quote">{content.why.close}</p></div>
+    </EditorialSection>
+
+    <EditorialSection id="what-is-open" heading="What is open today" eyebrow="Current">
+      <div class="secondary-split"><div class="secondary-prose"><StatusLabel status="Current" /><p class="status-copy">{content.openToday.body}</p></div><div><p class="secondary-note">{content.openToday.note}</p><div class="secondary-links"><a href={github}>{content.openToday.links.repository}</a><a href="/license">{content.openToday.links.license}</a></div></div></div>
+    </EditorialSection>
+
+    <EditorialSection id="architecture" heading="How the system fits together" eyebrow="Current architecture" tone="dark">
+      <p class="secondary-lead">{content.architecture.lead}</p>
+      <VisualPlaceholder label="[OPEN SOURCE ARCHITECTURE VISUAL]" ratio="wide" dark />
+      <div class="architecture-steps"><ItemGrid items={content.architecture.steps} ordered columns={3} /></div>
+      <p class="secondary-note architecture-note">{content.architecture.note}</p>
+    </EditorialSection>
+
+    <EditorialSection id="local-first" heading="Local first" eyebrow="Exploring" tone="subtle">
+      <div class="secondary-split"><div class="secondary-prose"><StatusLabel status="Exploring" /><p class="status-copy">{content.localFirst.body}</p></div><div><ul class="secondary-pill-list">{content.localFirst.items.map((item) => <li>{item}</li>)}</ul><p class="secondary-note">{content.localFirst.note}</p></div></div>
+    </EditorialSection>
+
+    <EditorialSection id="problems" heading="The interesting problems are not only technical." eyebrow="Across disciplines">
+      <ItemGrid items={content.problems.questions} columns={3} />
+      <p class="secondary-note note-end">{content.problems.note}</p>
+    </EditorialSection>
+
+    <EditorialSection id="contribute-areas" heading="Where contributors can help" eyebrow="Contribute" tone="subtle">
+      <ItemGrid items={content.contribute.items} columns={3} />
+      <p class="secondary-note note-end">{content.contribute.note}</p>
+    </EditorialSection>
+
+    <EditorialSection id="directions" heading="Current engineering and research directions" eyebrow="Project status">
+      <StatusColumns groups={content.directions.groups} note={content.directions.note} />
+    </EditorialSection>
+
+    <EditorialSection id="contribute" heading={content.cta.heading} eyebrow="Repository" tone="dark">
+      <div class="secondary-split"><div class="secondary-prose"><p>{content.cta.body}</p></div><div><Button href={github} external>{content.cta.links.github}</Button><div class="secondary-links"><a href={`${github}/issues`}>{content.cta.links.issues}</a><a href={`${github}/discussions`}>{content.cta.links.discussions}</a><a href="/research">{content.cta.links.research}</a><a href="/participate">{content.cta.links.alpha}</a></div></div></div>
+    </EditorialSection>
+  </main>
 </BaseLayout>
+
+<style>
+  .status-copy { margin-top: var(--space-5) !important; }
+  .architecture-steps { margin-top: var(--space-8); }
+  .architecture-note, .note-end { max-width: 50rem; margin: var(--space-6) 0 0 auto; }
+</style>

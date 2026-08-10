@@ -1,11 +1,86 @@
 ---
-import PageShell from "../components/PageShell.astro";
-import { pageShells } from "../data/pages";
+import "../styles/secondary.css";
 import BaseLayout from "../layouts/BaseLayout.astro";
-
-const page = pageShells.research;
+import Button from "../components/Button.astro";
+import StatusLabel from "../components/StatusLabel.astro";
+import VisualPlaceholder from "../components/VisualPlaceholder.astro";
+import EditorialSection from "../components/secondary/EditorialSection.astro";
+import ItemGrid from "../components/secondary/ItemGrid.astro";
+import SecondaryHero from "../components/secondary/SecondaryHero.astro";
+import StatusColumns from "../components/secondary/StatusColumns.astro";
+import { researchContent as content } from "../data/research";
 ---
 
 <BaseLayout title="Research">
-  <PageShell {...page} />
+  <main id="main-content" class="research-page">
+    <SecondaryHero label="Research" title={content.hero.heading} question={content.hero.question} body={content.hero.body} cta={content.hero.cta} href="/participate" />
+
+    <EditorialSection id="knowing" heading={content.knowing.heading} eyebrow="Learner knowledge" tone="subtle">
+      <div class="secondary-split"><div class="secondary-prose"><p>{content.knowing.body}</p></div><p class="secondary-quote">{content.knowing.close}</p></div>
+    </EditorialSection>
+
+    <EditorialSection id="timing" heading={content.timing.heading} eyebrow="Researching">
+      <div class="secondary-split"><div class="secondary-prose"><StatusLabel status="Researching" /><p class="status-copy">{content.timing.body}</p><ul class="secondary-pill-list">{content.timing.items.map((item) => <li>{item}</li>)}</ul></div><VisualPlaceholder label="[RESEARCH / TIMING VISUALIZATION]" ratio="square" /></div>
+    </EditorialSection>
+
+    <EditorialSection id="exposure" heading={content.exposure.heading} eyebrow="Researching" tone="subtle">
+      <div class="secondary-split"><div class="secondary-prose"><StatusLabel status="Researching" /><p class="status-copy">{content.exposure.body}</p><p>{content.exposure.body2}</p></div><div><p class="secondary-quote">{content.exposure.close}</p><ul class="secondary-pill-list">{content.exposure.items.map((item) => <li>{item}</li>)}</ul></div></div>
+    </EditorialSection>
+
+    <EditorialSection id="interruption" heading={content.interruption.heading} eyebrow="Attention cost" tone="dark">
+      <div class="secondary-split"><div class="secondary-prose"><p>{content.interruption.body}</p><p>{content.interruption.body2}</p></div><p class="secondary-quote">{content.interruption.close}</p></div>
+    </EditorialSection>
+
+    <EditorialSection id="belief" heading={content.belief.heading} eyebrow="Uncertain evidence">
+      <div class="secondary-prose"><p>{content.belief.body}</p></div>
+    </EditorialSection>
+
+    <EditorialSection id="attention-tradeoff" heading={content.attention.heading} eyebrow="A different objective" tone="subtle">
+      <div class="secondary-split"><div class="secondary-prose"><p>{content.attention.body}</p></div><div class="tradeoff"><p class="tradeoff--no">{content.attention.no}</p><p class="tradeoff--yes">{content.attention.yes}</p></div></div>
+    </EditorialSection>
+
+    <EditorialSection id="selection" heading={content.selection.heading} eyebrow="Selection">
+      <div class="secondary-prose"><p>{content.selection.body}</p></div>
+      <div class="status-spacer"><StatusColumns groups={content.selection.groups} /></div>
+    </EditorialSection>
+
+    <EditorialSection id="evidence" heading={content.evidence.heading} eyebrow="One learner" tone="dark">
+      <div class="secondary-split"><div class="secondary-prose"><p>{content.evidence.body}</p></div><blockquote class="evidence-quote"><p>{content.evidence.quote}</p><footer>{content.evidence.correction}</footer></blockquote></div>
+    </EditorialSection>
+
+    <EditorialSection id="broader" heading={content.broader.heading} eyebrow="Hypotheses" tone="subtle">
+      <div class="secondary-prose"><p>{content.broader.body}</p></div>
+      <ol class="research-questions">{content.broader.questions.map((question, index) => <li><span>0{index + 1}</span><p>{question}</p></li>)}</ol>
+      <p class="secondary-note note-end">{content.broader.note}</p>
+    </EditorialSection>
+
+    <EditorialSection id="testing" heading="What we're testing now" eyebrow="Researching">
+      <ItemGrid items={content.testing.items} columns={3} />
+      <p class="secondary-note note-end">{content.testing.note}</p>
+    </EditorialSection>
+
+    <EditorialSection id="visible" heading={content.visible.heading} eyebrow="Open research" tone="subtle">
+      <div class="secondary-split"><div class="secondary-prose"><p>{content.visible.body}</p></div><div><Button href="/open-source">{content.visible.cta}</Button></div></div>
+    </EditorialSection>
+
+    <EditorialSection id="recruit" heading={content.recruit.heading} eyebrow="Participate">
+      <div class="secondary-split"><div class="secondary-prose"><p>{content.recruit.body}</p><p>{content.recruit.note}</p></div><div><Button href="/participate">{content.recruit.cta}</Button><div class="secondary-links"><a href="/participate">Discuss the product →</a><a href="/product">See how VOCAB currently works →</a></div></div></div>
+    </EditorialSection>
+  </main>
 </BaseLayout>
+
+<style>
+  .status-copy { margin-top: var(--space-5) !important; }
+  .status-spacer { margin-top: var(--space-10); }
+  .note-end { max-width: 50rem; margin: var(--space-6) 0 0 auto; }
+  .tradeoff { display: grid; gap: var(--space-4); align-self: end; }
+  .tradeoff p { margin: 0; border-left: 2px solid var(--border-strong); padding: var(--space-4); color: var(--text-secondary); }
+  .tradeoff .tradeoff--yes { border-color: var(--accent); color: var(--text-primary); font-weight: 580; }
+  .evidence-quote { margin: 0; }
+  .evidence-quote p { margin: 0; color: var(--text-on-dark); font-family: var(--font-editorial); font-size: clamp(1.7rem, 3vw, 2.6rem); line-height: 1.25; }
+  .evidence-quote footer { margin-top: var(--space-5); color: var(--text-muted-on-dark); font-size: var(--text-small); }
+  .research-questions { margin: var(--space-10) 0 0; padding: 0; list-style: none; }
+  .research-questions li { display: grid; border-top: 1px solid var(--border); padding-block: var(--space-5); grid-template-columns: 0.3fr 1fr; gap: var(--space-5); }
+  .research-questions span { color: var(--text-tertiary); font-size: var(--text-label); }
+  .research-questions p { margin: 0; font-size: var(--text-body-large); }
+</style>
