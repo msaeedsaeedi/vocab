@@ -1,0 +1,89 @@
+---
+import Container from "./Container.astro";
+import { site } from "../data/site";
+
+type Props = {
+  title: string;
+  eyebrow?: string;
+  intro?: string;
+  isHome?: boolean;
+};
+
+const { title, eyebrow, intro, isHome = false } = Astro.props;
+---
+
+<main id="main-content" class:list={["page-shell", { "page-shell--home": isHome }]}>
+  <Container>
+    <div class="page-shell__content">
+      {!isHome && <p class="orientation">{site.orientation}</p>}
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h1>{title}</h1>
+      {intro && <p class="intro">{intro}</p>}
+      <slot />
+    </div>
+  </Container>
+</main>
+
+<style>
+  .page-shell {
+    display: flex;
+    min-height: clamp(34rem, 68vh, 46rem);
+    align-items: center;
+    padding-block: var(--space-section);
+  }
+
+  .page-shell__content {
+    max-width: var(--content-narrow);
+  }
+
+  .orientation {
+    max-width: 48rem;
+    margin: 0 0 var(--space-12);
+    color: var(--text-tertiary);
+    font-size: var(--text-small);
+    line-height: 1.6;
+  }
+
+  .eyebrow {
+    margin: 0 0 var(--space-4);
+    color: var(--accent);
+    font-size: var(--text-label);
+    font-weight: 650;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    max-width: 17ch;
+    margin: 0;
+    color: var(--text-primary);
+    font-size: var(--text-h1);
+    font-weight: 580;
+    letter-spacing: -0.045em;
+    line-height: 1.04;
+  }
+
+  .page-shell--home h1 {
+    max-width: 16ch;
+    font-size: var(--text-display);
+  }
+
+  .intro {
+    max-width: 44rem;
+    margin: var(--space-6) 0 0;
+    color: var(--text-secondary);
+    font-size: var(--text-body-large);
+    line-height: 1.65;
+  }
+
+  @media (max-width: 42rem) {
+    .page-shell {
+      min-height: 32rem;
+      align-items: flex-start;
+    }
+
+    .orientation {
+      margin-bottom: var(--space-9);
+    }
+  }
+</style>

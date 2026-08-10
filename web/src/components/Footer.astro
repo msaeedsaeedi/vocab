@@ -1,0 +1,114 @@
+---
+import Container from "./Container.astro";
+import { footerGroups, site } from "../data/site";
+---
+
+<footer class="site-footer">
+  <Container>
+    <div class="site-footer__top">
+      <a class="wordmark" href="/" aria-label={`${site.name} home`}>{site.name}</a>
+
+      <nav class="site-footer__nav" aria-label="Footer navigation">
+        {footerGroups.map((group) => (
+          <div class="site-footer__group">
+            <h2>{group.title}</h2>
+            <ul>
+              {group.links.map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    target={link.external ? "_blank" : undefined}
+                    rel={link.external ? "noreferrer" : undefined}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+    </div>
+
+    <p class="site-footer__status">{site.statusLine}</p>
+  </Container>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border);
+    padding-block: var(--space-12) var(--space-7);
+    background: var(--surface-subtle);
+  }
+
+  .site-footer__top {
+    display: grid;
+    grid-template-columns: minmax(8rem, 1fr) 3fr;
+    gap: var(--space-9);
+  }
+
+  .wordmark {
+    align-self: start;
+    color: var(--text-primary);
+    font-size: 0.87rem;
+    font-weight: 750;
+    letter-spacing: 0.16em;
+    text-decoration: none;
+  }
+
+  .site-footer__nav {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-7);
+  }
+
+  h2 {
+    margin: 0 0 var(--space-4);
+    color: var(--text-primary);
+    font-size: var(--text-label);
+    font-weight: 650;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  ul {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li,
+  a {
+    color: var(--text-secondary);
+    font-size: var(--text-small);
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--text-primary);
+  }
+
+  .site-footer__status {
+    margin: var(--space-10) 0 0;
+    border-top: 1px solid var(--border);
+    padding-top: var(--space-5);
+    color: var(--text-tertiary);
+    font-size: var(--text-small);
+  }
+
+  @media (max-width: 46rem) {
+    .site-footer__top {
+      grid-template-columns: 1fr;
+    }
+
+    .site-footer__nav {
+      grid-template-columns: repeat(2, 1fr);
+      row-gap: var(--space-8);
+    }
+  }
+</style>

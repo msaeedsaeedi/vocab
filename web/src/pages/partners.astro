@@ -1,0 +1,11 @@
+---
+import PageShell from "../components/PageShell.astro";
+import { pageShells } from "../data/pages";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const page = pageShells.partners;
+---
+
+<BaseLayout title="Partners">
+  <PageShell {...page} />
+</BaseLayout>

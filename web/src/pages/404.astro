@@ -1,0 +1,17 @@
+---
+import Button from "../components/Button.astro";
+import PageShell from "../components/PageShell.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Page not found">
+  <PageShell eyebrow="404" title="Page not found.">
+    <div class="action"><Button href="/">Return home</Button></div>
+  </PageShell>
+</BaseLayout>
+
+<style>
+  .action {
+    margin-top: var(--space-7);
+  }
+</style>

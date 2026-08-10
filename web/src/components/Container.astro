@@ -1,0 +1,10 @@
+<div class="container">
+  <slot />
+</div>
+
+<style>
+  .container {
+    width: min(calc(100% - (2 * var(--space-page))), var(--content-max));
+    margin-inline: auto;
+  }
+</style>
