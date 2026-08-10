@@ -68,8 +68,9 @@ const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${
 
 <style>
   .site-header {
-    position: relative;
-    z-index: 10;
+    position: sticky;
+    top: 0;
+    z-index: 100;
     border-bottom: 1px solid var(--border);
     background: color-mix(in srgb, var(--background) 88%, transparent);
     backdrop-filter: blur(12px);

@@ -172,6 +172,28 @@ summary {
   white-space: nowrap !important;
 }
 
+/* Section reveal animations */
+.section {
+  animation: section-reveal 600ms ease-out both;
+}
+
+.section:nth-child(2) { animation-delay: 100ms; }
+.section:nth-child(3) { animation-delay: 150ms; }
+.section:nth-child(4) { animation-delay: 100ms; }
+.section:nth-child(5) { animation-delay: 150ms; }
+.section:nth-child(6) { animation-delay: 100ms; }
+
+@keyframes section-reveal {
+  from {
+    opacity: 0.4;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -182,5 +204,9 @@ summary {
   *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .section {
+    animation: none;
   }
 }

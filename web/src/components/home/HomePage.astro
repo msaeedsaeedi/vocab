@@ -362,12 +362,25 @@ import RecallDemo from "./interactions/RecallDemo";
 
   .steps li {
     padding: var(--space-6) var(--space-5) var(--space-6) 0;
+    transition: all 250ms ease;
+    border-radius: var(--radius-control);
+    margin-right: calc(-1 * var(--space-5));
+    padding-right: var(--space-5);
+  }
+
+  .steps li:hover {
+    background: rgba(255, 255, 255, 0.03);
   }
 
   .step-number {
     color: var(--text-muted-on-dark);
     font-size: var(--text-label);
     font-weight: 500;
+    transition: color 250ms ease;
+  }
+
+  .steps li:hover .step-number {
+    color: var(--accent-on-dark);
   }
 
   .steps h3 {
@@ -447,14 +460,28 @@ import RecallDemo from "./interactions/RecallDemo";
   .question-list li {
     display: grid;
     border-top: 1px solid var(--border-strong);
-    padding-block: var(--space-6);
+    padding: var(--space-6) var(--space-5);
+    margin-inline: calc(-1 * var(--space-5));
+    border-radius: var(--radius-control);
     grid-template-columns: 3rem minmax(10rem, .65fr) minmax(0, 1fr);
     gap: var(--space-5);
+    transition: all 250ms ease;
+  }
+
+  .question-list li:hover {
+    background: var(--surface-subtle);
+    transform: translateY(-2px);
   }
 
   .question-list li > span {
     color: var(--text-tertiary);
     font-size: var(--text-label);
+    font-weight: 500;
+    transition: color 250ms ease;
+  }
+
+  .question-list li:hover > span {
+    color: var(--accent);
   }
 
   .question-list li > div {
@@ -468,11 +495,17 @@ import RecallDemo from "./interactions/RecallDemo";
 
   .question-list h3 {
     font-size: 1.12rem;
-    font-weight: 580;
+    font-weight: 570;
+    transition: color 250ms ease;
+  }
+
+  .question-list li:hover h3 {
+    color: var(--text-primary);
   }
 
   .question-list p {
     color: var(--text-secondary);
+    line-height: 1.6;
   }
 
   .learning-close {
@@ -586,13 +619,26 @@ import RecallDemo from "./interactions/RecallDemo";
 
   .trust-grid article {
     border-top: 1px solid var(--border);
-    padding: var(--space-5) 0 0;
+    padding: var(--space-5) var(--space-4);
+    margin-inline: calc(-1 * var(--space-4));
+    border-radius: var(--radius-control);
+    transition: all 250ms ease;
+  }
+
+  .trust-grid article:hover {
+    background: var(--surface-subtle);
+    transform: translateY(-2px);
   }
 
   .trust-grid h3 {
     margin: 0;
     font-size: 1.15rem;
     font-weight: 570;
+    transition: color 250ms ease;
+  }
+
+  .trust-grid article:hover h3 {
+    color: var(--text-primary);
   }
 
   .trust-grid p {
@@ -610,6 +656,12 @@ import RecallDemo from "./interactions/RecallDemo";
     font-size: var(--text-small);
     font-weight: 580;
     text-decoration: none;
+    transition: color 200ms ease;
+  }
+
+  .trust-grid a:hover,
+  .trust-links a:hover {
+    color: var(--accent);
   }
 
   .trust-links {

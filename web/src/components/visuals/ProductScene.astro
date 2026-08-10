@@ -7,143 +7,160 @@ const { labelledby } = Astro.props as Props;
 ---
 
 <figure class="product-scene" role="img" aria-labelledby={labelledby}>
-  <div class="product-scene__bar" aria-hidden="true">
-    <span></span><span></span><span></span>
-    <p>ordinary work · VOCAB in the background</p>
-  </div>
-  <div class="product-scene__desktop" aria-hidden="true">
-    <p class="product-scene__word">meticulous</p>
-    <p class="product-scene__meaning">very careful and precise</p>
-    <div class="product-scene__document">
-      <span>Research notes</span>
-      <i></i><i></i><i></i><i></i>
+  <div class="product-scene__window">
+    <div class="product-scene__titlebar">
+      <span class="product-scene__dot"></span>
+      <span class="product-scene__dot"></span>
+      <span class="product-scene__dot"></span>
     </div>
-    <div class="product-scene__dock"><i></i><i></i><i></i><i></i></div>
+    <div class="product-scene__content">
+      <div class="product-scene__bg" aria-hidden="true">
+        <span class="product-scene__word">meticulous</span>
+        <span class="product-scene__definition">very careful and precise</span>
+      </div>
+      <div class="product-scene__card" aria-hidden="true">
+        <div class="product-scene__card-header">
+          <span class="product-scene__card-title">Research notes</span>
+        </div>
+        <div class="product-scene__card-body">
+          <span class="product-scene__line product-scene__line--full"></span>
+          <span class="product-scene__line product-scene__line--90"></span>
+          <span class="product-scene__line product-scene__line--75"></span>
+        </div>
+      </div>
+    </div>
   </div>
-  {labelledby && <figcaption id={labelledby}>A computer workspace with the word “meticulous” quietly present behind an ordinary document.</figcaption>}
+  {labelledby && <figcaption id={labelledby}>A computer workspace with the word "meticulous" quietly present behind an ordinary document.</figcaption>}
 </figure>
 
 <style>
   .product-scene {
-    overflow: hidden;
-    aspect-ratio: 16 / 9;
     margin: 0;
-    border: 1px solid var(--border-on-dark);
-    border-radius: var(--radius-surface);
-    color: var(--text-on-dark);
-    background: var(--surface-dark);
-    box-shadow: var(--shadow-product);
+    perspective: 1000px;
   }
 
-  .product-scene__bar {
+  .product-scene__window {
+    aspect-ratio: 16 / 10;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-surface);
+    overflow: hidden;
+    background: var(--surface-dark);
+    box-shadow: 
+      0 2px 4px rgb(0 0 0 / 0.05),
+      0 8px 24px rgb(0 0 0 / 0.12),
+      0 24px 48px rgb(0 0 0 / 0.08);
+    transition: transform 400ms ease, box-shadow 400ms ease;
+  }
+
+  .product-scene:hover .product-scene__window {
+    transform: translateY(-4px);
+    box-shadow: 
+      0 4px 8px rgb(0 0 0 / 0.06),
+      0 12px 32px rgb(0 0 0 / 0.14),
+      0 32px 64px rgb(0 0 0 / 0.1);
+  }
+
+  .product-scene__titlebar {
     display: flex;
-    height: 2.5rem;
     align-items: center;
-    gap: 0.4rem;
-    border-bottom: 1px solid var(--border-on-dark);
+    gap: 6px;
+    height: 2rem;
     padding-inline: var(--space-4);
+    border-bottom: 1px solid var(--border-on-dark);
     background: var(--surface-dark-raised);
   }
 
-  .product-scene__bar > span {
-    width: 0.45rem;
-    height: 0.45rem;
+  .product-scene__dot {
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     background: var(--text-muted-on-dark);
-    opacity: 0.45;
+    opacity: 0.3;
   }
 
-  .product-scene__bar p {
-    margin: 0 0 0 auto;
-    color: var(--text-muted-on-dark);
-    font-size: 0.65rem;
-    letter-spacing: 0.04em;
-  }
+  .product-scene__dot:first-child { opacity: 0.5; background: #e87c7c; }
+  .product-scene__dot:nth-child(2) { opacity: 0.5; background: #e8c47c; }
+  .product-scene__dot:nth-child(3) { opacity: 0.5; background: #7ce8a8; }
 
-  .product-scene__desktop {
+  .product-scene__content {
     position: relative;
-    height: calc(100% - 2.5rem);
-    min-height: 0;
-    padding: clamp(var(--space-5), 4vw, var(--space-9));
-    background:
-      radial-gradient(circle at 23% 32%, rgb(159 198 182 / 0.16), transparent 28%),
-      linear-gradient(145deg, #252b27, #171c19);
+    height: calc(100% - 2rem);
+    overflow: hidden;
   }
 
-  .product-scene__word,
-  .product-scene__meaning {
-    position: relative;
-    z-index: 1;
-    margin: 0;
+  .product-scene__bg {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(var(--space-6), 5vw, var(--space-10));
+    background: 
+      radial-gradient(ellipse at 20% 50%, rgb(45 82 71 / 0.25), transparent 60%),
+      linear-gradient(160deg, #1a1f1c, #141816);
   }
 
   .product-scene__word {
     font-family: var(--font-editorial);
-    font-size: clamp(1.7rem, 5vw, 4.5rem);
-    font-weight: 430;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 420;
+    letter-spacing: -0.03em;
     line-height: 1;
+    color: var(--text-on-dark);
+    opacity: 0.85;
   }
 
-  .product-scene__meaning {
-    margin-top: var(--space-2);
+  .product-scene__definition {
+    display: block;
+    margin-top: var(--space-3);
     color: var(--text-muted-on-dark);
-    font-size: clamp(0.7rem, 1.4vw, 0.9rem);
+    font-size: clamp(0.8rem, 1.5vw, 1rem);
+    font-weight: 400;
+    letter-spacing: 0.01em;
   }
 
-  .product-scene__document {
+  .product-scene__card {
     position: absolute;
-    z-index: 2;
-    top: clamp(var(--space-5), 7%, var(--space-8));
-    right: clamp(var(--space-5), 7%, var(--space-8));
-    width: min(46%, 19rem);
-    height: 72%;
-    border: 1px solid rgb(255 255 255 / 0.15);
-    border-radius: calc(var(--radius-surface) * 0.8);
-    padding: clamp(var(--space-3), 2vw, var(--space-5));
-    color: var(--text-primary);
+    top: clamp(var(--space-4), 5%, var(--space-6));
+    right: clamp(var(--space-4), 5%, var(--space-6));
+    width: min(50%, 20rem);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
     background: var(--surface);
-    box-shadow: 0 1.25rem 3rem rgb(0 0 0 / 0.32);
+    box-shadow: 
+      0 4px 12px rgb(0 0 0 / 0.15),
+      0 12px 32px rgb(0 0 0 / 0.1);
+    transform: rotate(2deg);
   }
 
-  .product-scene__document span {
-    display: block;
-    margin-bottom: 14%;
-    font-size: clamp(0.65rem, 1.2vw, 0.85rem);
-    font-weight: 620;
+  .product-scene__card-header {
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--border);
   }
 
-  .product-scene__document i {
+  .product-scene__card-title {
+    color: var(--text-primary);
+    font-size: var(--text-small);
+    font-weight: 600;
+  }
+
+  .product-scene__card-body {
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .product-scene__line {
     display: block;
-    width: 100%;
-    height: 2px;
-    margin-top: 9%;
+    height: 3px;
+    border-radius: 2px;
     background: var(--border);
   }
 
-  .product-scene__document i:nth-of-type(2) { width: 88%; }
-  .product-scene__document i:nth-of-type(3) { width: 94%; }
-  .product-scene__document i:nth-of-type(4) { width: 66%; }
-
-  .product-scene__dock {
-    position: absolute;
-    right: 50%;
-    bottom: var(--space-3);
-    display: flex;
-    gap: 0.4rem;
-    padding: 0.4rem;
-    border: 1px solid rgb(255 255 255 / 0.12);
-    border-radius: var(--radius-control);
-    background: rgb(41 47 42 / 0.82);
-    transform: translateX(50%);
-  }
-
-  .product-scene__dock i {
-    width: clamp(0.8rem, 2vw, 1.2rem);
-    aspect-ratio: 1;
-    border-radius: 0.2rem;
-    background: var(--text-muted-on-dark);
-    opacity: 0.5;
-  }
+  .product-scene__line--full { width: 100%; }
+  .product-scene__line--90 { width: 85%; }
+  .product-scene__line--75 { width: 65%; }
 
   figcaption {
     position: absolute;
@@ -154,8 +171,11 @@ const { labelledby } = Astro.props as Props;
     white-space: nowrap;
   }
 
-  @media (max-width: 28rem) {
-    .product-scene__bar p { display: none; }
-    .product-scene__meaning { display: none; }
+  @media (max-width: 42rem) {
+    .product-scene__definition { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .product-scene__window { transition: none; }
   }
 </style>
