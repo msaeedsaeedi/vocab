@@ -4,6 +4,7 @@ import "../styles/global.css";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import SiteAnalytics from "../components/analytics/SiteAnalytics.astro";
+import PostHogSnippet from "../components/analytics/PostHogSnippet.astro";
 import { routeMetadata, site, type PublicRoute } from "../data/site";
 import { absoluteSiteUrl } from "../lib/site-url";
 
@@ -45,6 +46,7 @@ const canonicalUrl = noindex ? undefined : absoluteSiteUrl(pathname);
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>{documentTitle}</title>
+    <PostHogSnippet />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
